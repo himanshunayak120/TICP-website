@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrueICP — Stop Guessing Filters. Find Your True Buyers.</title>
+  <meta name="description" content="Describe your product in plain English. TrueICP researches your market, discovers right-fit target companies, maps the buying committee, and scores every lead 0–100.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2 3h7.2v3.6H5.6v3.2H2V3z" fill="#ffffff"/><path d="M14.8 3H22v6.8h-3.6V6.6h-3.6V3z" fill="#ffffff"/><circle cx="12" cy="10.2" r="3.2" fill="#18d892"/><rect x="10.1" y="15.2" width="3.8" height="6.3" rx="0.9" fill="#ffffff"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>TrueICP</strong>
+          <small>GTM Engineering Platform</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#preview">Product preview</a>
+        <a href="#compare">Why TrueICP</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#request-access" class="btn btn-primary btn-sm nav-cta">Request Private Access</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav hidden" id="mobileNavDrawer" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <a href="#how-it-works" class="mobile-nav-link">How it works</a>
+        <a href="#preview" class="mobile-nav-link">Product preview</a>
+        <a href="#compare" class="mobile-nav-link">Why TrueICP</a>
+        <a href="#roadmap" class="mobile-nav-link">Roadmap</a>
+        <a href="#request-access" class="btn btn-primary mobile-nav-link" style="width:100%">Request Private Access &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="pill-eyebrow">
+          <span class="dot"></span>
+          Invite-Only GTM Intelligence · India &amp; Global B2B
+        </div>
+        <h1>Stop guessing filters.<br>Find your <span>TrueICP</span>.</h1>
+        <p class="hero-sub">
+          Other tools make you guess job titles and industry filters. With TrueICP, you simply describe your product — our engine researches your market, suggests right-fit target companies, maps the buying committee, and scores every lead <strong>0–100</strong>.
+        </p>
+        <div class="hero-cta">
+          <a href="#request-access" class="btn btn-primary btn-lg">Request Private Access &rarr;</a>
+          <a href="#preview" class="btn btn-outline btn-lg">Explore Interactive Preview</a>
+        </div>
+        <p class="access-note">Private access is shared 1-on-1 after inquiry review — keeping your GTM playbooks and lead data isolated.</p>
+
+        <div class="trust-strip">
+          <div class="trust-item"><strong>Product-First Reasoning</strong><span>No GTM guesswork needed</span></div>
+          <div class="trust-item"><strong>2 Paths: Companies &amp; ICP</strong><span>Target names + buyer committee</span></div>
+          <div class="trust-item"><strong>0–100 Fit Scoring</strong><span>Person Fit + Company Fit</span></div>
+          <div class="trust-item"><strong>Anti-ICP Filtering</strong><span>Excludes wrong-fit noise</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SHOWCASE PREVIEW -->
+    <section class="section section-soft" id="preview">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Interactive Tool Preview</p>
+          <h2>See how TrueICP turns product knowledge into scored buyers</h2>
+          <p>Switch sample businesses and toggle between Option 1 (Right Companies) and Option 2 (Right ICP &amp; Lead Scoring).</p>
+        </div>
+
+        <div class="preview-shell">
+          <div class="preview-topbar">
+            <div class="preview-dots"><span></span><span></span><span></span></div>
+            <div class="preview-scenarios" role="tablist" aria-label="Sample scenarios">
+              <button class="scenario-btn active" data-scenario="sales">B2B Sales Consulting</button>
+              <button class="scenario-btn" data-scenario="digital">Digital Intelligence SaaS</button>
+              <button class="scenario-btn" data-scenario="msme">India MSME GST SaaS</button>
+            </div>
+            <div class="preview-mode-toggle">
+              <button class="mode-btn active" data-mode="companies">Option 1: Right Companies</button>
+              <button class="mode-btn" data-mode="icp">Option 2: Right ICP &amp; Scores</button>
+            </div>
+          </div>
+
+          <div class="preview-body">
+            <div class="preview-input-strip">
+              <div>
+                <small>Product Knowledge Input</small>
+                <strong id="prevProductName">RevenueShoot</strong>
+                <span id="prevProductDesc">B2B sales consulting firm helping startups build structured sales teams, outbound pipelines, and CRM automation across India, US &amp; SEA.</span>
+              </div>
+              <div class="preview-confidence">
+                <strong id="prevConfidence">92%</strong>
+                <span>Understanding</span>
+              </div>
+            </div>
+
+            <!-- OPTION 1 VIEW -->
+            <div id="previewPaneCompanies">
+              <div class="preview-summary-grid">
+                <div class="mini-card">
+                  <small>Company ICP Summary</small>
+                  <p id="prevCompanySummary"></p>
+                </div>
+                <div class="mini-card">
+                  <small>Ideal Size &amp; Geography</small>
+                  <p id="prevCompanySize"></p>
+                </div>
+                <div class="mini-card">
+                  <small>Key Buy Signals</small>
+                  <div class="tag-row" id="prevBuySignals"></div>
+                </div>
+              </div>
+
+              <h3 class="preview-subhead">Discovered Target Companies</h3>
+              <div class="preview-company-grid" id="prevCompanyCards"></div>
+            </div>
+
+            <!-- OPTION 2 VIEW -->
+            <div id="previewPaneIcp" class="hidden">
+              <div class="committee-grid" id="prevCommittee"></div>
+              <h3 class="preview-subhead" style="margin-top:18px">Live Lead Scoring Engine (0–100)</h3>
+              <div class="preview-table-wrap">
+                <table class="preview-table">
+                  <thead>
+                    <tr>
+                      <th>Lead</th>
+                      <th>Company</th>
+                      <th>Job Title</th>
+                      <th>Person Fit</th>
+                      <th>Company Fit</th>
+                      <th>Combined ICP</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prevScoreRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How It Works</p>
+          <h2>From plain-English product notes to verified pipeline</h2>
+          <p>Built so founders and GTM consultants go from zero context to targeted outreach in minutes.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Give Product Knowledge</h3>
+            <p>Share what your product does, pricing/ACV, sales motion, target geography, and any compliance or tech hooks.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>AI Researches &amp; Confirms</h3>
+            <p>TrueICP analyzes your website and public company context, maps pain owners and triggers, and lets you refine before moving on.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Pick Option 1 or Option 2</h3>
+            <p><strong>Option 1</strong> discovers real target company names by niche &amp; city. <strong>Option 2</strong> builds the full buyer committee &amp; LinkedIn searches.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Score &amp; Filter Anti-ICP</h3>
+            <p>Every company and contact is scored 0–100 on title, seniority, department, industry, size, and signals — with Anti-ICP noise flagged automatically.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section section-soft" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why TrueICP</p>
+          <h2>Purpose-built for AI-reasoned GTM, not manual filter spreadsheets</h2>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Apollo / Clay / Lemlist</th>
+                <th class="col-trueicp">TrueICP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ICP Definition</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Manual boolean &amp; title filters</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>AI reasons directly from product knowledge</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Company Discovery</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Requires you to already know criteria</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Suggests &amp; scores right-fit target companies</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Geography Intelligence</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">US-centric generic filters</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>India MSME/BFSI &amp; US/Global market logic</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Lead Scoring</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Basic static points or manual setup</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Person Fit + Company Fit → 0–100 Combined Score</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Anti-ICP Protection</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Manual exclusions per search</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Auto-excludes wrong-fit companies &amp; titles</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Consultant Workflow</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Built for single in-house teams</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Multi-client product history &amp; fast ICP iteration</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILT FOR + ROADMAP -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Who It Is Built For</p>
+            <h2 class="left-title">Designed for teams who need qualified meetings, not bloated tools</h2>
+            <div class="audience-list">
+              <div class="audience-card">
+                <strong>GTM Consultants &amp; Agencies</strong>
+                <p>Spin up accurate Company &amp; Buyer ICPs for every new client in minutes instead of days of manual discovery.</p>
+              </div>
+              <div class="audience-card">
+                <strong>Early-Stage B2B Founders</strong>
+                <p>Stop guessing who to pitch. Know the exact pain owner, budget owner, and champion before sending a single email.</p>
+              </div>
+              <div class="audience-card">
+                <strong>Indian &amp; Global SaaS Sales Teams</strong>
+                <p>Built with real awareness of India MSME, BFSI, and global mid-market/enterprise buying committees.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow">Platform Roadmap</p>
+            <h2 class="left-title">6-Stage End-to-End GTM Vision</h2>
+            <div class="roadmap-list">
+              <div class="roadmap-item active">
+                <span class="stage-tag">Live Now</span>
+                <div>
+                  <strong>Stage 1 · ICP Intelligence &amp; 0–100 Scoring</strong>
+                  <p>Product reasoning, Option 1 target companies, Option 2 buyer committee, Anti-ICP filters, CSV scoring.</p>
+                </div>
+              </div>
+              <div class="roadmap-item">
+                <span class="stage-tag stage-next">Next</span>
+                <div>
+                  <strong>Stage 2 · Automated Lead Enrichment</strong>
+                  <p>Apollo.io, India MSME registries (MCA21/Tracxn/Tofler), and hiring/funding signal detection.</p>
+                </div>
+              </div>
+              <div class="roadmap-item">
+                <span class="stage-tag stage-planned">Planned</span>
+                <div>
+                  <strong>Stages 3–6 · CRM Sync, Outreach &amp; Learning Loop</strong>
+                  <p>HubSpot/Zoho sync, ICP-grounded email/LinkedIn/WhatsApp sequences, analytics, and closed-deal ICP training.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE ACCESS / INQUIRY FORM -->
+    <section class="section section-cta" id="request-access">
+      <div class="container">
+        <div class="inquiry-card">
+          <div class="inquiry-copy">
+            <p class="eyebrow">Private Access &amp; Demo</p>
+            <h2>Want to use TrueICP for your product or GTM clients?</h2>
+            <p>TrueICP is currently shared via private invite links. Tell us what you're selling and who you're trying to reach — we'll review your inquiry and send your personal access link directly.</p>
+            <ul class="inquiry-perks">
+              <li>Private tool link shared 1-on-1 after review</li>
+              <li>Custom walkthrough for your product or agency clients</li>
+              <li>Zero public exposure of your ICPs or lead lists</li>
+            </ul>
+          </div>
+
+          <form class="inquiry-form" id="inquiryForm" name="trueicp-access" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="trueicp-access">
+            <div class="form-row">
+              <div class="field">
+                <label for="inqName">Full name *</label>
+                <input id="inqName" name="name" type="text" required placeholder="e.g. Yash Gupta">
+              </div>
+              <div class="field">
+                <label for="inqEmail">Work email *</label>
+                <input id="inqEmail" name="email" type="email" required placeholder="you@company.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inqCompany">Company / Agency *</label>
+                <input id="inqCompany" name="company" type="text" required placeholder="e.g. RevenueShoot">
+              </div>
+              <div class="field">
+                <label for="inqRole">Your role</label>
+                <select id="inqRole" name="role">
+                  <option value="GTM Consultant">GTM Consultant / Agency</option>
+                  <option value="Founder / CEO">Founder / CEO</option>
+                  <option value="Sales / RevOps">Sales / RevOps Leader</option>
+                  <option value="Marketing / Growth">Marketing / Growth</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inqGeo">Target market / geography</label>
+              <input id="inqGeo" name="geography" type="text" placeholder="e.g. India, US, Southeast Asia">
+            </div>
+
+            <div class="field">
+              <label for="inqProduct">What product or service do you want to find buyers for? *</label>
+              <textarea id="inqProduct" name="product_notes" required placeholder="Briefly describe your product, target customers, or what you want TrueICP to help with..."></textarea>
+            </div>
+
+            <div class="form-error hidden" id="inqError">Please fill in your name, valid work email, company, and product notes.</div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%" id="inqSubmitBtn">
+              Request Private TrueICP Link &rarr;
+            </button>
+          </form>
+
+          <div class="inquiry-success hidden" id="inqSuccess">
+            <div class="success-badge">Inquiry Saved</div>
+            <h3>Thanks! Your access request is recorded.</h3>
+            <p>We review inquiries and share your private TrueICP link directly via email. Want to send it to your email client or copy your request summary now?</p>
+            <div class="success-summary" id="inqSummaryBox"></div>
+            <div class="success-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="copyInquiryBtn">Copy Inquiry Summary</button>
+              <button type="button" class="btn btn-outline btn-sm" id="newInquiryBtn">Submit Another Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2 3h7.2v3.6H5.6v3.2H2V3z" fill="#ffffff"/><path d="M14.8 3H22v6.8h-3.6V6.6h-3.6V3z" fill="#ffffff"/><circle cx="12" cy="10.2" r="3.2" fill="#18d892"/><rect x="10.1" y="15.2" width="3.8" height="6.3" rx="0.9" fill="#ffffff"/></svg>
+        </span>
+        <div>
+          <strong>TrueICP</strong>
+          <small>AI-Reasoned Company &amp; Buyer ICP Platform</small>
+        </div>
+      </div>
+      <p class="footer-note">Private access only · Product inquiries handled 1-on-1.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
