@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TrueICP — Stop Guessing Filters. Find Your True Buyers.</title>
-  <meta name="description" content="Describe your product in plain English. TrueICP researches your market, discovers right-fit target companies, maps the buying committee, and scores every lead 0–100.">
+  <title>TrueICP | Find Companies &amp; Buyers Most Likely to Buy</title>
+  <meta name="description" content="Describe your B2B product once. TrueICP researches your market, discovers right-fit companies, scores every buyer 0-100, and writes outreach that sounds human.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,14 +25,15 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#how-it-works">How it works</a>
-        <a href="#preview">Product preview</a>
+        <a href="#preview">Live Preview</a>
+        <a href="#deliverables">What You Get</a>
+        <a href="#how-it-works">How It Works</a>
         <a href="#compare">Why TrueICP</a>
         <a href="#roadmap">Roadmap</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#request-access" class="btn btn-primary btn-sm nav-cta">Request Private Access</a>
+        <a href="#request-access" class="btn btn-primary btn-sm nav-cta" data-track="nav_cta_click">Get 10 Scored Buyers</a>
         <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -40,11 +41,12 @@
     </div>
     <div class="mobile-nav hidden" id="mobileNavDrawer" aria-label="Mobile navigation">
       <div class="container mobile-nav-inner">
-        <a href="#how-it-works" class="mobile-nav-link">How it works</a>
-        <a href="#preview" class="mobile-nav-link">Product preview</a>
+        <a href="#preview" class="mobile-nav-link">Live Preview</a>
+        <a href="#deliverables" class="mobile-nav-link">What You Get</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
         <a href="#compare" class="mobile-nav-link">Why TrueICP</a>
         <a href="#roadmap" class="mobile-nav-link">Roadmap</a>
-        <a href="#request-access" class="btn btn-primary mobile-nav-link" style="width:100%">Request Private Access &rarr;</a>
+        <a href="#request-access" class="btn btn-primary mobile-nav-link" style="width:100%" data-track="mobile_cta_click">Get 10 Scored Buyers &rarr;</a>
       </div>
     </div>
   </header>
@@ -55,23 +57,23 @@
       <div class="container hero-inner">
         <div class="pill-eyebrow">
           <span class="dot"></span>
-          Invite-Only GTM Intelligence · India &amp; Global B2B
+          GTM Engineering Platform · Private Beta for India &amp; Global B2B
         </div>
-        <h1>Stop guessing filters.<br>Find your <span>TrueICP</span>.</h1>
+        <h1>Find the companies and buyers <span>most likely to buy</span> from you.</h1>
         <p class="hero-sub">
-          Other tools make you guess job titles and industry filters. With TrueICP, you simply describe your product — our engine researches your market, suggests right-fit target companies, maps the buying committee, and scores every lead <strong>0–100</strong>.
+          Stop guessing filters on bloated databases. Describe your B2B product once: TrueICP researches your market, suggests right-fit companies, maps the buying committee, scores every lead <strong>0 to 100</strong>, and writes outreach that sounds human.
         </p>
         <div class="hero-cta">
-          <a href="#request-access" class="btn btn-primary btn-lg">Request Private Access &rarr;</a>
-          <a href="#preview" class="btn btn-outline btn-lg">Explore Interactive Preview</a>
+          <a href="#request-access" class="btn btn-primary btn-lg" id="heroPrimaryCta" data-track="hero_cta_click">Get 10 Scored Buyers for Your Product &rarr;</a>
+          <a href="#how-it-works" class="btn btn-outline btn-lg" data-track="hero_secondary_click">See How It Works</a>
         </div>
-        <p class="access-note">Private access is shared 1-on-1 after inquiry review — keeping your GTM playbooks and lead data isolated.</p>
+        <p class="access-note">Private beta for B2B founders, GTM consultants, SaaS sales teams, and lead-gen agencies.</p>
 
         <div class="trust-strip">
-          <div class="trust-item"><strong>Product-First Reasoning</strong><span>No GTM guesswork needed</span></div>
-          <div class="trust-item"><strong>2 Paths: Companies &amp; ICP</strong><span>Target names + buyer committee</span></div>
-          <div class="trust-item"><strong>0–100 Fit Scoring</strong><span>Person Fit + Company Fit</span></div>
-          <div class="trust-item"><strong>Anti-ICP Filtering</strong><span>Excludes wrong-fit noise</span></div>
+          <div class="trust-item"><strong>Product Knowledge In</strong><span>Zero manual filter guesswork</span></div>
+          <div class="trust-item"><strong>1-Click LinkedIn Capture</strong><span>Chrome Extension import, zero bots</span></div>
+          <div class="trust-item"><strong>0 to 100 Fit Scoring</strong><span>Person Fit + Company Fit + Signals</span></div>
+          <div class="trust-item"><strong>Human First Messages</strong><span>Cold Email, LinkedIn DM &amp; WhatsApp</span></div>
         </div>
       </div>
     </section>
@@ -82,7 +84,7 @@
         <div class="section-head">
           <p class="eyebrow">Interactive Tool Preview</p>
           <h2>See how TrueICP turns product knowledge into scored buyers</h2>
-          <p>Switch sample businesses and toggle between Option 1 (Right Companies) and Option 2 (Right ICP &amp; Lead Scoring).</p>
+          <p>Switch sample businesses and toggle between Companies &amp; Signals, Buyer Scoring, and Human Outreach Copy.</p>
         </div>
 
         <div class="preview-shell">
@@ -94,8 +96,9 @@
               <button class="scenario-btn" data-scenario="msme">India MSME GST SaaS</button>
             </div>
             <div class="preview-mode-toggle">
-              <button class="mode-btn active" data-mode="companies">Option 1: Right Companies</button>
-              <button class="mode-btn" data-mode="icp">Option 2: Right ICP &amp; Scores</button>
+              <button class="mode-btn active" data-mode="companies">1. Companies &amp; Signals</button>
+              <button class="mode-btn" data-mode="icp">2. Buyers &amp; Scores</button>
+              <button class="mode-btn" data-mode="pitch">3. Human Outreach</button>
             </div>
           </div>
 
@@ -112,7 +115,7 @@
               </div>
             </div>
 
-            <!-- OPTION 1 VIEW -->
+            <!-- TAB 1 VIEW -->
             <div id="previewPaneCompanies">
               <div class="preview-summary-grid">
                 <div class="mini-card">
@@ -133,112 +136,185 @@
               <div class="preview-company-grid" id="prevCompanyCards"></div>
             </div>
 
-            <!-- OPTION 2 VIEW -->
+            <!-- TAB 2 VIEW -->
             <div id="previewPaneIcp" class="hidden">
               <div class="committee-grid" id="prevCommittee"></div>
-              <h3 class="preview-subhead" style="margin-top:18px">Live Lead Scoring Engine (0–100)</h3>
+              <h3 class="preview-subhead" style="margin-top:18px">Prioritised Buyer Shortlist (0 to 100 Scoring + Signals)</h3>
               <div class="preview-table-wrap">
                 <table class="preview-table">
                   <thead>
                     <tr>
-                      <th>Lead</th>
+                      <th>Buyer</th>
                       <th>Company</th>
                       <th>Job Title</th>
-                      <th>Person Fit</th>
                       <th>Company Fit</th>
-                      <th>Combined ICP</th>
+                      <th>Person Fit</th>
+                      <th>Combined</th>
+                      <th>Buying Signal</th>
+                      <th>Next Action</th>
                     </tr>
                   </thead>
                   <tbody id="prevScoreRows"></tbody>
                 </table>
               </div>
             </div>
+
+            <!-- TAB 3 VIEW -->
+            <div id="previewPanePitch" class="hidden">
+              <div class="pitch-preview-head" id="prevPitchHeader"></div>
+              <div class="pitch-preview-grid" id="prevPitchCards"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- WHAT YOU GET (DELIVERABLES) -->
+    <section class="section" id="deliverables">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What You Get</p>
+          <h2>From product brief to prioritised buyers in one workflow</h2>
+          <p>TrueICP gives you the strategy, target accounts, decision-makers, transparent scores, and first-message copy needed to start focused outbound.</p>
+        </div>
+
+        <div class="deliverables-grid">
+          <article class="deliv-card">
+            <span class="deliv-tag">Strategy</span>
+            <h3>Company ICP &amp; Anti-ICP</h3>
+            <p>Best-fit industries, employee ranges, target geographies, buying signals, and companies to exclude.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Accounts</span>
+            <h3>Target Company Shortlist</h3>
+            <p>Real example accounts matching your region scored 0 to 100 with transparent reasoning.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Personas</span>
+            <h3>Buying Committee Map</h3>
+            <p>Exact Pain Owner, Budget Owner, Decision-Maker, and Champion roles with clean LinkedIn queries.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Capture</span>
+            <h3>1-Click LinkedIn Buyer Import</h3>
+            <p>Select matching buyers directly on LinkedIn search cards via Chrome Extension, CSV, or paste.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Scoring</span>
+            <h3>Combined 0 to 100 Ranking</h3>
+            <p>Person Fit and Company Fit combined into one clear score, with interns and non-buyers filtered out.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Signals</span>
+            <h3>Live Buying Signals &amp; Intel</h3>
+            <p>Public Google News funding, hiring, leadership, and expansion signals plus India registry links.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Contacts</span>
+            <h3>Flexible Contact Enrichment</h3>
+            <p>Batch enrich unenriched buyers with Apollo BYOK, Hunter, or free DNS MX email pattern checks.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Outreach</span>
+            <h3>Human First-Touch Copy</h3>
+            <p>Plain-spoken Cold Email, LinkedIn DM, and WhatsApp opener per buyer with zero AI clichés or em-dashes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- HOW IT WORKS -->
-    <section class="section" id="how-it-works">
+    <section class="section section-soft" id="how-it-works">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How It Works</p>
-          <h2>From plain-English product notes to verified pipeline</h2>
-          <p>Built so founders and GTM consultants go from zero context to targeted outreach in minutes.</p>
+          <h2>One guided flow from product brief to first message</h2>
+          <p>Research your market, confirm who fits, capture real buyers on LinkedIn, and send personal outreach from one saved workspace.</p>
         </div>
 
-        <div class="steps-grid">
+        <div class="steps-grid steps-five">
           <article class="step-card">
             <span class="step-num">01</span>
-            <h3>Give Product Knowledge</h3>
-            <p>Share what your product does, pricing/ACV, sales motion, target geography, and any compliance or tech hooks.</p>
+            <h3>Describe Your Product</h3>
+            <p>Enter product details, website, geography, pricing model, sales motion, and compliance hooks.</p>
           </article>
           <article class="step-card">
             <span class="step-num">02</span>
-            <h3>AI Researches &amp; Confirms</h3>
-            <p>TrueICP analyzes your website and public company context, maps pain owners and triggers, and lets you refine before moving on.</p>
+            <h3>Confirm Company ICP</h3>
+            <p>Review suggested industries, employee ranges, buy signals, and Anti-ICP exclusions before searching.</p>
           </article>
           <article class="step-card">
             <span class="step-num">03</span>
-            <h3>Pick Option 1 or Option 2</h3>
-            <p><strong>Option 1</strong> discovers real target company names by niche &amp; city. <strong>Option 2</strong> builds the full buyer committee &amp; LinkedIn searches.</p>
+            <h3>Discover Accounts</h3>
+            <p>Pull matching target companies, inspect public news signals, and check India Tofler/Tracxn/Zauba links.</p>
           </article>
           <article class="step-card">
             <span class="step-num">04</span>
-            <h3>Score &amp; Filter Anti-ICP</h3>
-            <p>Every company and contact is scored 0–100 on title, seniority, department, industry, size, and signals — with Anti-ICP noise flagged automatically.</p>
+            <h3>Import &amp; Score Buyers</h3>
+            <p>Select leads on LinkedIn with the TrueICP extension, enrich emails in batches, and rank 0 to 100.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">05</span>
+            <h3>Send Human Outreach</h3>
+            <p>Generate grounded Cold Email, LinkedIn DM, and WhatsApp openers and launch mail or WhatsApp in 1 click.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- COMPARISON -->
-    <section class="section section-soft" id="compare">
+    <section class="section" id="compare">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Why TrueICP</p>
-          <h2>Purpose-built for AI-reasoned GTM, not manual filter spreadsheets</h2>
+          <h2>An ICP intelligence &amp; execution layer, not another filter spreadsheet</h2>
+          <p>Keep your existing email sender or Apollo key if you have one. TrueICP tells you who deserves your outreach first.</p>
         </div>
 
         <div class="compare-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th>Dimension</th>
+                <th>Capability</th>
                 <th>Apollo / Clay / Lemlist</th>
                 <th class="col-trueicp">TrueICP</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>ICP Definition</strong></td>
-                <td data-label="Apollo / Clay / Lemlist">Manual boolean &amp; title filters</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>AI reasons directly from product knowledge</strong></td>
+                <td><strong>Product-to-ICP Setup</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Manual boolean filters &amp; column setup</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Reasons directly from your product knowledge</strong></td>
               </tr>
               <tr>
-                <td><strong>Company Discovery</strong></td>
-                <td data-label="Apollo / Clay / Lemlist">Requires you to already know criteria</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Suggests &amp; scores right-fit target companies</strong></td>
+                <td><strong>Company ICP &amp; Anti-ICP</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Requires manual exclusions on every search</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Auto-builds Company ICP + flags Anti-ICP noise</strong></td>
               </tr>
               <tr>
-                <td><strong>Geography Intelligence</strong></td>
-                <td data-label="Apollo / Clay / Lemlist">US-centric generic filters</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>India MSME/BFSI &amp; US/Global market logic</strong></td>
+                <td><strong>Transparent Lead Scoring</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Opaque or manual spreadsheet formulas</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Person Fit + Company Fit &rarr; 0 to 100 Score</strong></td>
               </tr>
               <tr>
-                <td><strong>Lead Scoring</strong></td>
-                <td data-label="Apollo / Clay / Lemlist">Basic static points or manual setup</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Person Fit + Company Fit → 0–100 Combined Score</strong></td>
+                <td><strong>LinkedIn Buyer Capture</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Heavy automation or complex URL scrapers</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Safe 1-click Chrome Extension (human selection)</strong></td>
               </tr>
               <tr>
-                <td><strong>Anti-ICP Protection</strong></td>
-                <td data-label="Apollo / Clay / Lemlist">Manual exclusions per search</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Auto-excludes wrong-fit companies &amp; titles</strong></td>
+                <td><strong>Contact Enrichment</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Requires paid credits from Day 1</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>$0 DNS MX pattern fallback + Apollo/Hunter BYOK</strong></td>
               </tr>
               <tr>
-                <td><strong>Consultant Workflow</strong></td>
-                <td data-label="Apollo / Clay / Lemlist">Built for single in-house teams</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Multi-client product history &amp; fast ICP iteration</strong></td>
+                <td><strong>Human Outreach Copy</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Generic AI variables &amp; stiff templates</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Signal-backed Email, LinkedIn DM &amp; WhatsApp</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Client &amp; Self-Hosted</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Per-seat cloud pricing only</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Isolated per-user accounts + local/VPS option</strong></td>
               </tr>
             </tbody>
           </table>
@@ -246,72 +322,98 @@
       </div>
     </section>
 
-    <!-- BUILT FOR + ROADMAP -->
-    <section class="section" id="roadmap">
+    <!-- BUILT FOR + ACCURATE ROADMAP + TRUST -->
+    <section class="section section-soft" id="roadmap">
       <div class="container">
         <div class="two-col">
           <div>
             <p class="eyebrow">Who It Is Built For</p>
-            <h2 class="left-title">Designed for teams who need qualified meetings, not bloated tools</h2>
+            <h2 class="left-title">Built for teams who want replies, not larger random lists</h2>
             <div class="audience-list">
               <div class="audience-card">
-                <strong>GTM Consultants &amp; Agencies</strong>
-                <p>Spin up accurate Company &amp; Buyer ICPs for every new client in minutes instead of days of manual discovery.</p>
+                <strong>Lead-Gen &amp; Outbound Agencies</strong>
+                <p>Keep every client in a separate saved workspace and cut ICP discovery and list building from days to minutes.</p>
               </div>
               <div class="audience-card">
                 <strong>Early-Stage B2B Founders</strong>
-                <p>Stop guessing who to pitch. Know the exact pain owner, budget owner, and champion before sending a single email.</p>
+                <p>Find the right companies and decision-makers without paying for a $300/month enterprise stack first.</p>
               </div>
               <div class="audience-card">
-                <strong>Indian &amp; Global SaaS Sales Teams</strong>
-                <p>Built with real awareness of India MSME, BFSI, and global mid-market/enterprise buying committees.</p>
+                <strong>SaaS Sales &amp; SDR Teams</strong>
+                <p>Prioritise high-fit Indian &amp; global accounts with live signals before writing a single cold email.</p>
+              </div>
+              <div class="audience-card">
+                <strong>Fractional CROs &amp; GTM Consultants</strong>
+                <p>Walk into client reviews with a sharp buyer committee, scored account shortlist, and ready outreach examples.</p>
               </div>
             </div>
           </div>
 
           <div>
-            <p class="eyebrow">Platform Roadmap</p>
-            <h2 class="left-title">6-Stage End-to-End GTM Vision</h2>
+            <p class="eyebrow">Product Status &amp; Roadmap</p>
+            <h2 class="left-title">Live Capabilities &amp; What Comes Next</h2>
             <div class="roadmap-list">
               <div class="roadmap-item active">
                 <span class="stage-tag">Live Now</span>
                 <div>
-                  <strong>Stage 1 · ICP Intelligence &amp; 0–100 Scoring</strong>
-                  <p>Product reasoning, Option 1 target companies, Option 2 buyer committee, Anti-ICP filters, CSV scoring.</p>
+                  <strong>Stage 1 · ICP Strategy, Accounts &amp; 0 to 100 Scoring</strong>
+                  <p>Product research, Company ICP &amp; Anti-ICP, buying committee, clean LinkedIn searches, and CSV/AI scoring.</p>
+                </div>
+              </div>
+              <div class="roadmap-item active">
+                <span class="stage-tag">Live Now</span>
+                <div>
+                  <strong>Stage 2 · Chrome Extension, Batch Enrichment &amp; Signals</strong>
+                  <p>1-click LinkedIn buyer import, smart batch enrichment (Apollo BYOK, Hunter, DNS MX), and Google News signals.</p>
+                </div>
+              </div>
+              <div class="roadmap-item active">
+                <span class="stage-tag">Live Now</span>
+                <div>
+                  <strong>Stage 3 · Human Outreach &amp; Secure Multi-User Workspaces</strong>
+                  <p>Grounded Email, LinkedIn DM &amp; WhatsApp pitches per buyer plus encrypted BYOK keys in isolated SQLite accounts.</p>
                 </div>
               </div>
               <div class="roadmap-item">
                 <span class="stage-tag stage-next">Next</span>
                 <div>
-                  <strong>Stage 2 · Automated Lead Enrichment</strong>
-                  <p>Apollo.io, India MSME registries (MCA21/Tracxn/Tofler), and hiring/funding signal detection.</p>
-                </div>
-              </div>
-              <div class="roadmap-item">
-                <span class="stage-tag stage-planned">Planned</span>
-                <div>
-                  <strong>Stages 3–6 · CRM Sync, Outreach &amp; Learning Loop</strong>
-                  <p>HubSpot/Zoho sync, ICP-grounded email/LinkedIn/WhatsApp sequences, analytics, and closed-deal ICP training.</p>
+                  <strong>Stages 4 &amp; 5 · CRM Sync, Team Billing &amp; Closed-Deal Learning</strong>
+                  <p>HubSpot/Zoho export, agency team seats, client view links, and reply-outcome feedback into ICP scoring.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <div class="trust-box" id="privacy-trust">
+          <div class="trust-box-item">
+            <strong>Safe LinkedIn Workflow</strong>
+            <p>TrueICP never sends automated connection requests, auto-DMs, or background scraping bots. You browse normally on LinkedIn and check only the people you want to evaluate.</p>
+          </div>
+          <div class="trust-box-item">
+            <strong>Isolated Workspaces &amp; Encrypted Keys</strong>
+            <p>Each user account keeps its own SQLite workspaces and session cookies, and connected Apollo API keys are encrypted at rest with AES-256-GCM.</p>
+          </div>
+          <div class="trust-box-item">
+            <strong>Built to Solve Real Pipeline Waste</strong>
+            <p>Created for founders and consultants tired of generic outreach templates. No fake metrics or inflated claims: request a 10-buyer sample built on your actual product.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PRIVATE ACCESS / INQUIRY FORM -->
+    <!-- PRIVATE ACCESS / SHORT QUALIFICATION FORM -->
     <section class="section section-cta" id="request-access">
       <div class="container">
         <div class="inquiry-card">
           <div class="inquiry-copy">
-            <p class="eyebrow">Private Access &amp; Demo</p>
-            <h2>Want to use TrueICP for your product or GTM clients?</h2>
-            <p>TrueICP is currently shared via private invite links. Tell us what you're selling and who you're trying to reach — we'll review your inquiry and send your personal access link directly.</p>
+            <p class="eyebrow">Private Beta Access &amp; Audit</p>
+            <h2>Get 10 scored buyers for your B2B product.</h2>
+            <p>Share your product website and who you sell to. We will run your business through TrueICP and walk you through your first 10 prioritised accounts and outreach pitches.</p>
             <ul class="inquiry-perks">
-              <li>Private tool link shared 1-on-1 after review</li>
-              <li>Custom walkthrough for your product or agency clients</li>
-              <li>Zero public exposure of your ICPs or lead lists</li>
+              <li>10 real scored decision-makers tailored to your product</li>
+              <li>Full Company ICP, Anti-ICP &amp; buying signal breakdown</li>
+              <li>Custom Cold Email, LinkedIn DM &amp; WhatsApp opener samples</li>
             </ul>
           </div>
 
@@ -319,57 +421,53 @@
             <input type="hidden" name="form-name" value="trueicp-access">
             <div class="form-row">
               <div class="field">
-                <label for="inqName">Full name *</label>
-                <input id="inqName" name="name" type="text" required placeholder="e.g. Yash Gupta">
+                <label for="inqName">Full Name *</label>
+                <input id="inqName" name="name" type="text" required placeholder="e.g. Rohan Sharma">
               </div>
               <div class="field">
-                <label for="inqEmail">Work email *</label>
+                <label for="inqEmail">Work Email *</label>
                 <input id="inqEmail" name="email" type="email" required placeholder="you@company.com">
               </div>
             </div>
 
             <div class="form-row">
               <div class="field">
-                <label for="inqCompany">Company / Agency *</label>
-                <input id="inqCompany" name="company" type="text" required placeholder="e.g. RevenueShoot">
+                <label for="inqCompany">Product Name or Website *</label>
+                <input id="inqCompany" name="company" type="text" required placeholder="e.g. trueicp.com or Acme AI">
               </div>
               <div class="field">
-                <label for="inqRole">Your role</label>
+                <label for="inqRole">Your Role (Optional)</label>
                 <select id="inqRole" name="role">
-                  <option value="GTM Consultant">GTM Consultant / Agency</option>
-                  <option value="Founder / CEO">Founder / CEO</option>
-                  <option value="Sales / RevOps">Sales / RevOps Leader</option>
-                  <option value="Marketing / Growth">Marketing / Growth</option>
+                  <option value="Founder">Founder / CEO</option>
+                  <option value="Agency">Lead-Gen / Marketing Agency</option>
+                  <option value="Consultant">GTM Consultant / Fractional CRO</option>
+                  <option value="SDR / Sales Team">SDR / Sales Team</option>
                   <option value="Other">Other</option>
                 </select>
               </div>
             </div>
 
             <div class="field">
-              <label for="inqGeo">Target market / geography</label>
-              <input id="inqGeo" name="geography" type="text" placeholder="e.g. India, US, Southeast Asia">
+              <label for="inqProduct">Who are you trying to sell to? *</label>
+              <textarea id="inqProduct" name="product_notes" required placeholder="Example: B2B SaaS startups (20-200 employees) in India or US, reaching VP Sales or Founders..."></textarea>
             </div>
 
-            <div class="field">
-              <label for="inqProduct">What product or service do you want to find buyers for? *</label>
-              <textarea id="inqProduct" name="product_notes" required placeholder="Briefly describe your product, target customers, or what you want TrueICP to help with..."></textarea>
-            </div>
-
-            <div class="form-error hidden" id="inqError">Please fill in your name, valid work email, company, and product notes.</div>
+            <div class="form-error hidden" id="inqError">Please enter your name, a valid work email, your product/website, and who you sell to.</div>
 
             <button type="submit" class="btn btn-primary btn-lg" style="width:100%" id="inqSubmitBtn">
-              Request Private TrueICP Link &rarr;
+              Get My 10 Scored Buyers &rarr;
             </button>
+            <p class="form-reassure">We review your product and reply with a private demo or ICP audit invitation.</p>
           </form>
 
           <div class="inquiry-success hidden" id="inqSuccess">
-            <div class="success-badge">Inquiry Saved</div>
-            <h3>Thanks! Your access request is recorded.</h3>
-            <p>We review inquiries and share your private TrueICP link directly via email. Want to send it to your email client or copy your request summary now?</p>
+            <div class="success-badge">Request Received</div>
+            <h3>Your 10-buyer audit request is saved.</h3>
+            <p>We review each product personally and reply with your scored buyer shortlist and private beta invite link.</p>
             <div class="success-summary" id="inqSummaryBox"></div>
             <div class="success-actions">
-              <button type="button" class="btn btn-outline btn-sm" id="copyInquiryBtn">Copy Inquiry Summary</button>
-              <button type="button" class="btn btn-outline btn-sm" id="newInquiryBtn">Submit Another Inquiry</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyInquiryBtn">Copy Request Summary</button>
+              <button type="button" class="btn btn-outline btn-sm" id="newInquiryBtn">Submit Another Request</button>
             </div>
           </div>
         </div>
@@ -385,10 +483,10 @@
         </span>
         <div>
           <strong>TrueICP</strong>
-          <small>AI-Reasoned Company &amp; Buyer ICP Platform</small>
+          <small>GTM Engineering Platform</small>
         </div>
       </div>
-      <p class="footer-note">Private access only · Product inquiries handled 1-on-1.</p>
+      <p class="footer-note">Private beta for B2B teams · Safe LinkedIn workflow · Zero automated bots.</p>
     </div>
   </footer>
 
