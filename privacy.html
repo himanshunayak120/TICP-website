@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | TrueICP</title>
+  <meta name="description" content="TrueICP Privacy Policy covering workspace data, Chrome Extension LinkedIn handling, encrypted API keys, and contact rights.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=3">
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2 3h7.2v3.6H5.6v3.2H2V3z" fill="#ffffff"/><path d="M14.8 3H22v6.8h-3.6V6.6h-3.6V3z" fill="#ffffff"/><circle cx="12" cy="10.2" r="3.2" fill="#18d892"/><rect x="10.1" y="15.2" width="3.8" height="6.3" rx="0.9" fill="#ffffff"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>TrueICP</strong>
+          <small>GTM Engineering Platform</small>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html#request-access" class="btn btn-primary btn-sm">Run My Product Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container legal-wrap">
+      <p class="eyebrow">Legal &amp; Compliance</p>
+      <h1 class="legal-title">Privacy Policy</h1>
+      <p class="legal-meta">Last updated: 7 December 2026 · Contact: <a href="mailto:himanshunayak120@gmail.com">himanshunayak120@gmail.com</a></p>
+
+      <div class="legal-card">
+        <h2>1. Overview</h2>
+        <p>TrueICP builds Ideal Customer Profile (ICP), target account research, lead scoring, and outreach drafting tools for B2B businesses and agencies. This policy explains what data we collect across our marketing website, web application, and the <strong>TrueICP LinkedIn Lead Importer Chrome Extension</strong>.</p>
+
+        <h2>2. Information We Collect</h2>
+        <ul>
+          <li><strong>Account Information:</strong> When you create a workspace account, we store your name, work email address, and a salted scrypt password hash.</li>
+          <li><strong>Workspace &amp; Product Inputs:</strong> Product descriptions, target geographies, company lists, buyer lead tables, and generated outreach drafts saved inside your isolated workspace.</li>
+          <li><strong>Website Audit Inquiries:</strong> Name, work email, product/website details, role, and target customer notes submitted via our access form.</li>
+          <li><strong>Optional Third-Party API Keys (BYOK):</strong> If you connect an Apollo.io API key, it is encrypted at rest using AES-256-GCM before storage and decrypted only during authorized enrichment calls.</li>
+        </ul>
+
+        <h2>3. TrueICP Chrome Extension &amp; LinkedIn Data</h2>
+        <ul>
+          <li><strong>Manual Selection Only:</strong> The extension injects selection checkboxes on LinkedIn search and profile pages only while you browse. It reads card text (name, title, company, profile URL) strictly when you check items and click <strong>Send to TrueICP</strong>.</li>
+          <li><strong>Zero Automated Bots:</strong> TrueICP never sends automated connection requests, automated LinkedIn messages, or background scraping loops on your LinkedIn account.</li>
+          <li><strong>Extension Storage:</strong> The extension uses browser storage (`chrome.storage`) solely to remember your configured TrueICP app URL. We do not sell, broker, or share your browsing history or imported leads with third parties.</li>
+        </ul>
+
+        <h2>4. How We Use Information &amp; AI Providers</h2>
+        <p>Your product inputs and selected lead details are processed solely to generate Company ICP profiles, 0 to 100 scores, public buying signals, email pattern suggestions, and outreach drafts requested by you. When Live AI mode is active, prompts are sent to the configured LLM API provider strictly to fulfill your request.</p>
+
+        <h2>5. Security &amp; Data Isolation</h2>
+        <ul>
+          <li>All workspaces are scoped strictly to your authenticated `user_id` inside SQLite (`trueicp.db`).</li>
+          <li>Authentication uses 30-day `HttpOnly` session cookies (`SameSite=Lax`) and rate-limited login endpoints.</li>
+          <li>Apollo API keys are encrypted at rest with AES-256-GCM.</li>
+        </ul>
+
+        <h2>6. Your Rights &amp; Data Deletion</h2>
+        <p>You may export your workspace CSV files at any time or request deletion of your account and stored data by emailing <a href="mailto:himanshunayak120@gmail.com">himanshunayak120@gmail.com</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2 3h7.2v3.6H5.6v3.2H2V3z" fill="#ffffff"/><path d="M14.8 3H22v6.8h-3.6V6.6h-3.6V3z" fill="#ffffff"/><circle cx="12" cy="10.2" r="3.2" fill="#18d892"/><rect x="10.1" y="15.2" width="3.8" height="6.3" rx="0.9" fill="#ffffff"/></svg>
+        </span>
+        <div>
+          <strong>TrueICP</strong>
+          <small>GTM Engineering Platform</small>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
