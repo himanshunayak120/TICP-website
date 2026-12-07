@@ -379,7 +379,7 @@ form.addEventListener('submit', async (e) => {
   form.classList.add('hidden');
   successBox.classList.remove('hidden');
   btn.disabled = false;
-  btn.textContent = 'Get My 10 Scored Buyers →';
+  btn.textContent = 'Run My Product Audit →';
 });
 
 $('copyInquiryBtn').addEventListener('click', async () => {
