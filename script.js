@@ -1,5 +1,4 @@
-// Interactive static showcase + private access inquiry handler + conversion event tracking.
-// Intentionally isolated from the private TrueICP tool backend.
+// Interactive static showcase + live Tech-Stack Filter + inquiry form + event tracking.
 
 const SCENARIOS = {
   sales: {
@@ -8,11 +7,32 @@ const SCENARIOS = {
     confidence: '92%',
     companySummary: 'Founder-led B2B SaaS startups, IT services firms, and consulting agencies scaling beyond founder-led sales.',
     companySize: '15-250 employees · Seed to Series B (India, US, SEA)',
-    buySignals: ['Hiring first SDRs/AEs', 'Post-seed funding', 'CRM migration', 'US/SEA expansion'],
+    buySignals: ['Hiring first SDRs/AEs', 'Uses HubSpot / CRM', 'Post-seed funding', 'US/SEA expansion'],
     companies: [
-      { name: 'Sprinto', meta: 'B2B SaaS · 200 emp · India', score: 94, tier: 'high', why: 'High-growth B2B SaaS actively scaling SDRs and multi-region outbound.' },
-      { name: 'Wingify', meta: 'B2B SaaS · 250 emp · India', score: 89, tier: 'high', why: 'Selling globally with outbound and mid-market sales playbooks.' },
-      { name: 'HashedIn', meta: 'IT Services · 300+ emp · India', score: 85, tier: 'high', why: 'B2B engineering services expanding enterprise US/India pipeline.' }
+      {
+        name: 'Sprinto',
+        meta: 'B2B SaaS · sprinto.com · India',
+        score: 94,
+        tier: 'high',
+        why: 'High-growth B2B SaaS actively scaling AEs (detected /careers hiring) with HubSpot & GA4.',
+        tech: ['HubSpot', 'Intercom', 'Next.js', 'Google Analytics']
+      },
+      {
+        name: 'Wingify',
+        meta: 'B2B SaaS · wingify.com · India',
+        score: 89,
+        tier: 'high',
+        why: 'Selling globally with outbound playbooks and marketing automation stack detected.',
+        tech: ['HubSpot', 'Segment', 'Cloudflare', 'Google Analytics']
+      },
+      {
+        name: 'HashedIn',
+        meta: 'IT Services · hashedin.com · India',
+        score: 85,
+        tier: 'high',
+        why: 'Enterprise engineering team expanding global B2B pipeline.',
+        tech: ['Salesforce', 'WordPress', 'Google Tag Manager']
+      }
     ],
     committee: [
       { role: 'Pain Owner', title: 'Founder & CEO' },
@@ -21,96 +41,150 @@ const SCENARIOS = {
       { role: 'Champion', title: 'Head of Growth' }
     ],
     leads: [
-      { name: 'Ankit Verma', company: 'Sprinto', title: 'Founder & CEO', cScore: 94, pScore: 96, combined: 95, tier: 'high', signal: 'Hiring 4 Account Executives', action: 'Send Email & DM' },
-      { name: 'Riya Kapoor', company: 'HashedIn', title: 'VP of Sales', cScore: 85, pScore: 88, combined: 87, tier: 'high', signal: 'US Enterprise Expansion', action: 'Enrich & Pitch' },
-      { name: 'Arjun Nair', company: 'Wingify', title: 'Head of Sales Ops', cScore: 89, pScore: 81, combined: 85, tier: 'high', signal: 'CRM RevOps Hiring', action: 'Queue LinkedIn Note' },
-      { name: 'Kabir Mehta', company: 'Local Agency', title: 'Sales Intern', cScore: 30, pScore: 18, combined: 20, tier: 'anti', label: '20 Anti-ICP', signal: 'None', action: 'Excluded (Anti-ICP)' }
+      { name: 'Ankit Verma', company: 'Sprinto', tech: ['HubSpot', 'Intercom', 'Next.js'], emailState: 'Verified ✓', emailTone: 'high', cScore: 94, pScore: 96, combined: 95, tier: 'high', signal: 'HubSpot + Hiring 4 AEs (/careers)', action: 'Auto Day 1/3/7 Active' },
+      { name: 'Riya Kapoor', company: 'HashedIn', tech: ['Salesforce', 'Google Tag Manager'], emailState: 'MX Valid', emailTone: 'high', cScore: 85, pScore: 88, combined: 87, tier: 'high', signal: 'Salesforce + US Expansion', action: 'Push to Webhook' },
+      { name: 'Arjun Nair', company: 'Wingify', tech: ['HubSpot', 'Segment', 'Cloudflare'], emailState: 'Verified ✓', emailTone: 'high', cScore: 89, pScore: 81, combined: 85, tier: 'high', signal: 'HubSpot + Segment Stack', action: 'Replied ✓ (Stopped)' },
+      { name: 'Kabir Mehta', company: 'Local Agency', tech: ['WordPress'], emailState: 'Risky (info@)', emailTone: 'medium', cScore: 30, pScore: 18, combined: 20, tier: 'anti', label: '20 Anti-ICP', signal: 'Excluded Industry', action: 'Filtered Out' }
     ],
-    pitchLead: 'Ankit Verma · Founder & CEO at Sprinto · Hiring 4 Account Executives',
-    analytics: { tracked: '40 Buyers', pitched: '40 Ready', contacted: '18 (45%)', replies: '6 (33% rate)', topRole: 'Founder & CEO (4)' },
+    pitchLead: 'Ankit Verma · Founder & CEO at Sprinto · Uses HubSpot + Intercom · Hiring 4 AEs',
+    analytics: {
+      tracked: '40 Buyers',
+      techMatched: '28 HubSpot / CRM',
+      autoQueued: '18 Auto Day 3/7',
+      replies: '6 Replied (Auto-Stopped ✓)',
+      topStack: 'HubSpot + GA4 (48%)'
+    },
     pitches: {
       days: [
         {
-          emailSubject: 'scaling outbound reps at sprinto',
-          emailBody: 'Hi Ankit,\n\nSaw Sprinto is adding Account Executives right now. Once teams move past founder-led deals, onboarding new reps usually slows down when everyone uses different targeting criteria.\n\nWe help B2B teams turn product clarity into repeatable outbound playbooks so new reps ramp faster.\n\nOpen to comparing notes?\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
-          linkedinDm: 'Hi Ankit, noticed Sprinto is hiring AEs in India. Congrats on the momentum. Curious how you are standardizing target-account selection across the new reps?',
-          whatsappOpener: 'Hi Ankit, quick note seeing Sprinto add outbound reps. Happy to share how SaaS teams tighten account scoring during rep onboarding if helpful.'
+          emailSubject: 'scaling outbound reps on hubspot at sprinto',
+          emailBody: 'Hi Ankit,\n\nSaw Sprinto is adding Account Executives on your /careers page while running HubSpot + Intercom. Once teams move past founder-led deals, onboarding reps slows down when everyone filters target accounts differently.\n\nWe help B2B teams turn product clarity into repeatable outbound playbooks synced right to HubSpot.\n\nOpen to comparing notes?\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
+          linkedinDm: 'Hi Ankit, noticed Sprinto is hiring AEs and running HubSpot + Intercom. Curious how you are standardizing target-account selection across the new reps?',
+          whatsappOpener: 'Hi Ankit, quick note seeing Sprinto add outbound reps. Happy to share how SaaS teams tighten HubSpot account scoring during onboarding.'
         },
         {
-          emailSubject: 'Re: scaling outbound reps at sprinto',
-          emailBody: 'Hi Ankit,\n\nOne quick concrete example alongside my earlier note: teams at Sprinto\'s stage usually pilot repeatable account scoring on 1 outbound pod first before rolling it out across all AEs.\n\nWorth sending a 3-bullet breakdown?\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
-          linkedinDm: 'Hi Ankit, quick follow-up. Most SaaS leaders test our scoring on 1 rep pod in week one without changing CRM tools. Open to a 3-line summary?',
-          whatsappOpener: 'Hi Ankit, quick follow-up for Sprinto: happy to share a 60-sec snapshot on standardizing rep targeting if that helps this month.'
+          emailSubject: 'Re: scaling outbound reps on hubspot at sprinto',
+          emailBody: 'Hi Ankit,\n\nQuick second angle: SaaS teams running HubSpot usually pilot TrueICP account + tech scoring on 1 outbound pod first before rolling out across all AEs.\n\nWorth sending a 3-bullet breakdown?\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
+          linkedinDm: 'Hi Ankit, quick follow-up. Most SaaS leaders test our scoring on 1 rep pod in week one without disrupting HubSpot workflows. Open to a 3-line summary?',
+          whatsappOpener: 'Hi Ankit, quick follow-up for Sprinto: happy to share a 60-sec snapshot on standardizing rep targeting if helpful this month.'
         },
         {
-          emailSubject: 'Re: scaling outbound reps at sprinto',
-          emailBody: 'Hi Ankit,\n\nClosing the loop so I do not crowd your inbox. If AE onboarding playbooks are not a focus right now at Sprinto, completely understand.\n\nHappy to share notes anytime timing fits.\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
+          emailSubject: 'Re: scaling outbound reps on hubspot at sprinto',
+          emailBody: 'Hi Ankit,\n\nClosing the loop so I do not crowd your inbox. If AE onboarding playbooks are not a focus right now at Sprinto, completely understand.\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
           linkedinDm: 'Hi Ankit, no rush at all if this is not a priority right now. Happy to stay connected here either way.',
-          whatsappOpener: 'Hi Ankit, closing this out so I respect your time. Ping me anytime Sprinto revisits AE outbound ramp!'
+          whatsappOpener: 'Hi Ankit, closing this out respectfully. Ping me anytime Sprinto revisits AE outbound ramp!'
         }
       ]
     }
   },
   digital: {
     name: 'Similarweb',
-    desc: 'Digital intelligence platform providing web traffic analytics, SEO keyword research, competitive benchmarking, and market share tracking.',
+    desc: 'Digital intelligence platform providing web traffic analytics, SEO keyword research, competitive benchmarking, and ecommerce demand tracking.',
     confidence: '94%',
-    companySummary: 'Digitally driven e-commerce brands, B2B SaaS, media agencies, and marketplaces competing on search and traffic share.',
+    companySummary: 'Digitally driven ecommerce brands, D2C storefronts, media agencies, and marketplaces competing on search share.',
     companySize: '100-5,000 employees · Mid-Market & Enterprise',
-    buySignals: ['SEO/Organic share drop', 'Hiring Head of SEO', 'Paid media scaling', 'Category expansion'],
+    buySignals: ['Shopify / Klaviyo Stack', 'Meta Pixel + GA4', 'Hiring Head of SEO', 'Category expansion'],
     companies: [
-      { name: 'Flipkart', meta: 'E-Commerce · 5,000+ emp · India', score: 95, tier: 'high', why: 'Competes across millions of product keywords and traffic funnels.' },
-      { name: 'Nykaa', meta: 'Omnichannel Retail · 2,500 emp · India', score: 92, tier: 'high', why: 'Benchmarks beauty category demand and paid vs. organic mix.' },
-      { name: 'Dentsu India', meta: 'Media Agency · 3,500 emp · India', score: 88, tier: 'high', why: 'Equips client pitch teams with competitive web benchmarks.' }
+      {
+        name: 'Nykaa',
+        meta: 'D2C Beauty · nykaa.com · India',
+        score: 94,
+        tier: 'high',
+        why: 'Competes across high-volume beauty categories using GA4, Meta Pixel, and multi-CDN edge delivery.',
+        tech: ['Google Analytics', 'Meta Pixel', 'Cloudflare', 'Next.js']
+      },
+      {
+        name: 'boAt Lifestyle',
+        meta: 'D2C Audio · boat-lifestyle.com · India',
+        score: 91,
+        tier: 'high',
+        why: 'Fast-growing Shopify Plus consumer brand scaling paid acquisition and retention.',
+        tech: ['Shopify', 'Razorpay', 'Klaviyo', 'Meta Pixel']
+      },
+      {
+        name: 'Dentsu India',
+        meta: 'Media Agency · dentsu.com · India',
+        score: 88,
+        tier: 'high',
+        why: 'Equips digital pitch teams with competitive web benchmarks.',
+        tech: ['HubSpot', 'Google Tag Manager', 'Salesforce']
+      }
     ],
     committee: [
       { role: 'Pain Owner', title: 'Head of SEO / Growth' },
       { role: 'Budget Owner', title: 'Chief Marketing Officer' },
       { role: 'Decision-Maker', title: 'VP of Marketing' },
-      { role: 'Champion', title: 'Director of Competitive Intel' }
+      { role: 'Champion', title: 'Performance Marketing Lead' }
     ],
     leads: [
-      { name: 'Priya Nair', company: 'Nykaa', title: 'Head of SEO & Growth', cScore: 92, pScore: 94, combined: 93, tier: 'high', signal: 'Category Expansion Signal', action: 'Send Email & DM' },
-      { name: 'Vikram Rao', company: 'Dentsu India', title: 'VP Digital Strategy', cScore: 88, pScore: 86, combined: 87, tier: 'high', signal: 'Agency Pitch Season', action: 'Enrich & Pitch' },
-      { name: 'Sonia Sethi', company: 'Flipkart', title: 'Director Performance Mktg', cScore: 95, pScore: 78, combined: 86, tier: 'high', signal: 'Paid Media Scaling', action: 'Queue LinkedIn Note' },
-      { name: 'Neha Joshi', company: 'Local Bakery', title: 'Freelance Designer', cScore: 22, pScore: 15, combined: 18, tier: 'anti', label: '18 Anti-ICP', signal: 'None', action: 'Excluded (Anti-ICP)' }
+      { name: 'Priya Nair', company: 'boAt Lifestyle', tech: ['Shopify', 'Razorpay', 'Klaviyo'], emailState: 'Verified ✓', emailTone: 'high', cScore: 91, pScore: 94, combined: 93, tier: 'high', signal: 'Shopify + Klaviyo + Meta Pixel', action: 'Auto Day 1/3/7 Active' },
+      { name: 'Vikram Rao', company: 'Dentsu India', tech: ['HubSpot', 'Salesforce'], emailState: 'Verified ✓', emailTone: 'high', cScore: 88, pScore: 86, combined: 87, tier: 'high', signal: 'HubSpot + Agency Pitching', action: 'Push to Webhook' },
+      { name: 'Sonia Sethi', company: 'Nykaa', tech: ['Google Analytics', 'Meta Pixel', 'Next.js'], emailState: 'MX Valid', emailTone: 'high', cScore: 94, pScore: 82, combined: 88, tier: 'high', signal: 'Meta Pixel + Paid Scaling', action: 'Replied ✓ (Stopped)' },
+      { name: 'Neha Joshi', company: 'Local Bakery', tech: ['Wix'], emailState: 'Invalid Domain', emailTone: 'anti', cScore: 22, pScore: 15, combined: 18, tier: 'anti', label: '18 Anti-ICP', signal: 'Too Small / Invalid Email', action: 'Blocked Bounce' }
     ],
-    pitchLead: 'Priya Nair · Head of SEO & Growth at Nykaa · Category Expansion',
-    analytics: { tracked: '45 Buyers', pitched: '45 Ready', contacted: '22 (49%)', replies: '8 (36% rate)', topRole: 'Head of SEO (5)' },
+    pitchLead: 'Priya Nair · Head of Growth at boAt Lifestyle · Uses Shopify, Razorpay & Klaviyo',
+    analytics: {
+      tracked: '45 Buyers',
+      techMatched: '31 Shopify / D2C',
+      autoQueued: '22 Auto Day 3/7',
+      replies: '8 Replied (Auto-Stopped ✓)',
+      topStack: 'Shopify + Meta Pixel'
+    },
     pitches: {
       days: [
         {
-          emailSubject: 'organic category share at nykaa',
-          emailBody: 'Hi Priya,\n\nSaw Nykaa expanding new beauty subcategories this quarter. At that scale it gets tricky spotting which rival domains are capturing non-branded search before quarterly reviews.\n\nWe built Similarweb to show live competitor keyword and referral share in one view.\n\nWorth a 2-minute breakdown?\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
-          linkedinDm: 'Hi Priya, noticed Nykaa pushing into new categories. Are you tracking competitor organic share weekly or mostly manually right now?',
-          whatsappOpener: 'Hi Priya, quick question on how your SEO team benchmarks category traffic shifts at Nykaa. Happy to send a 2-minute sample comparison.'
+          emailSubject: 'organic category share for your shopify growth',
+          emailBody: 'Hi Priya,\n\nSaw boAt running Shopify alongside Klaviyo and Meta ads across multiple consumer electronics drops. At that speed it is tricky spotting which rival brands capture non-branded search share early.\n\nWe built Similarweb to surface live competitor traffic and keyword gaps in one view.\n\nWorth a 2-minute breakdown?\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
+          linkedinDm: 'Hi Priya, noticed boAt scaling fast on Shopify + Meta ads. Are you tracking competitor non-branded search share weekly or manually right now?',
+          whatsappOpener: 'Hi Priya, quick question on how your growth team benchmarks D2C traffic shifts vs. competitors. Happy to drop a 2-min sample.'
         },
         {
-          emailSubject: 'Re: organic category share at nykaa',
-          emailBody: 'Hi Priya,\n\nWanted to share one quick angle: ecommerce SEO teams usually pull non-branded category gaps for 3 top rivals first to prioritize quick traffic wins.\n\nHappy to generate a sample snapshot for Nykaa if helpful.\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
-          linkedinDm: 'Hi Priya, following up quickly. Happy to send a 3-competitor organic traffic snapshot for Nykaa if your team reviews category share this week.',
-          whatsappOpener: 'Hi Priya, quick nudge: can drop a 2-min traffic gap snapshot for Nykaa\'s newest category whenever useful.'
+          emailSubject: 'Re: organic category share for your shopify growth',
+          emailBody: 'Hi Priya,\n\nWanted to share one quick angle: D2C teams pull non-branded category gaps for 3 top rivals first to prioritize quick traffic wins before peak festive campaigns.\n\nHappy to share a sample snapshot for boAt.\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
+          linkedinDm: 'Hi Priya, quick follow-up. Happy to share a 3-competitor organic traffic snapshot for boAt whenever useful this week.',
+          whatsappOpener: 'Hi Priya, quick nudge: happy to drop a 2-min traffic gap snapshot for boAt\'s top audio categories if helpful.'
         },
         {
-          emailSubject: 'Re: organic category share at nykaa',
-          emailBody: 'Hi Priya,\n\nKeeping this short so I do not crowd your inbox. Feel free to reply anytime if competitor traffic benchmarking moves onto Nykaa\'s radar later this quarter.\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
-          linkedinDm: 'Hi Priya, closing the loop here so I respect your time. Wishing you and the Nykaa growth team a strong quarter!',
-          whatsappOpener: 'Hi Priya, no worries at all if timing is busy. Reach out anytime if Nykaa wants a fresh market share view.'
+          emailSubject: 'Re: organic category share for your shopify growth',
+          emailBody: 'Hi Priya,\n\nKeeping this brief so I do not crowd your inbox. Reply anytime if competitor traffic benchmarking moves onto your radar later this quarter.\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
+          linkedinDm: 'Hi Priya, closing the loop here so I respect your time. Wishing the boAt team a strong quarter!',
+          whatsappOpener: 'Hi Priya, no worries if busy right now. Ping anytime you want a fresh category share comparison.'
         }
       ]
     }
   },
   msme: {
     name: 'KhataFlow',
-    desc: 'Automated GST invoicing, e-way bill reconciliation, and Tally-synced working-capital tracking for Indian manufacturing & wholesale MSMEs.',
+    desc: 'Automated GST invoicing, e-way bill reconciliation, and payment-synced working-capital tracking for Indian MSMEs & distributors.',
     confidence: '90%',
-    companySummary: 'Growing manufacturing MSMEs and wholesale distributors with multi-warehouse GST billing and supplier reconciliations.',
+    companySummary: 'Growing Indian B2B distributors & online wholesalers scaling digital payments and GST billing.',
     companySize: '10-200 employees · Indian MSME / SMB',
-    buySignals: ['Multi-branch GSTN', 'Tally Prime usage', 'Hiring Accounts Lead', 'High invoice volume'],
+    buySignals: ['Razorpay / Cashfree Stack', 'Multi-branch GSTN', 'Hiring Accounts Lead', 'Zoho / Tally Stack'],
     companies: [
-      { name: 'Auto-Parts Distributor', meta: 'Wholesale · 45 emp · Pune', score: 92, tier: 'high', why: 'Needs automated e-way bills and ITC mismatch alerts across dealers.' },
-      { name: 'Textile Manufacturer', meta: 'Manufacturing · 120 emp · Surat', score: 89, tier: 'high', why: 'Managing multi-warehouse GST reconciliations and stock.' },
-      { name: 'Electrical Wholesaler', meta: 'Distribution · 65 emp · Ahmedabad', score: 86, tier: 'high', why: 'Outgrowing manual spreadsheet GST compliance.' }
+      {
+        name: 'Auto-Parts Hub',
+        meta: 'Wholesale · autopartshub.in · Pune',
+        score: 92,
+        tier: 'high',
+        why: 'Accepts B2B dealer payments via Razorpay while managing dealer e-way bills.',
+        tech: ['Razorpay', 'Zoho', 'Cloudflare']
+      },
+      {
+        name: 'Surat Textile Co',
+        meta: 'Manufacturing · surattextile.in · Surat',
+        score: 89,
+        tier: 'high',
+        why: 'Multi-warehouse GST billing on WordPress + Cashfree checkout.',
+        tech: ['WordPress', 'Cashfree', 'Google Analytics']
+      },
+      {
+        name: 'ElectroSupply India',
+        meta: 'Distribution · electrosupply.in · Ahmedabad',
+        score: 86,
+        tier: 'high',
+        why: 'Growing wholesale dealer network using Zoho + Razorpay.',
+        tech: ['Zoho', 'Razorpay', 'Meta Pixel']
+      }
     ],
     committee: [
       { role: 'Pain Owner', title: 'Head of Accounts' },
@@ -119,32 +193,38 @@ const SCENARIOS = {
       { role: 'Champion', title: 'Finance Controller' }
     ],
     leads: [
-      { name: 'Rajesh Patel', company: 'Textile Manufacturer', title: 'Managing Director', cScore: 89, pScore: 95, combined: 92, tier: 'high', signal: 'Multi-Branch GSTN Filings', action: 'Send WhatsApp & Email' },
-      { name: 'Sunita Shah', company: 'Auto-Parts Distributor', title: 'Head of Accounts', cScore: 92, pScore: 92, combined: 92, tier: 'high', signal: 'Hiring Accounts Executive', action: 'Enrich & Pitch' },
-      { name: 'Deepak Kulkarni', company: 'Electrical Wholesaler', title: 'Finance Controller', cScore: 86, pScore: 84, combined: 85, tier: 'high', signal: 'Tally Prime Adoption', action: 'Send Email & DM' },
-      { name: 'Amit Kumar', company: 'Solo Consultancy', title: 'Freelance Tutor', cScore: 20, pScore: 18, combined: 19, tier: 'anti', label: '19 Anti-ICP', signal: 'None', action: 'Excluded (Anti-ICP)' }
+      { name: 'Rajesh Patel', company: 'Surat Textile Co', tech: ['Cashfree', 'WordPress'], emailState: 'Verified ✓', emailTone: 'high', cScore: 89, pScore: 95, combined: 92, tier: 'high', signal: 'Cashfree + Multi-Branch GSTN', action: 'Auto Day 1/3/7 Active' },
+      { name: 'Sunita Shah', company: 'Auto-Parts Hub', tech: ['Razorpay', 'Zoho'], emailState: 'MX Valid', emailTone: 'high', cScore: 92, pScore: 92, combined: 92, tier: 'high', signal: 'Razorpay + Zoho Stack', action: 'Push to Webhook' },
+      { name: 'Deepak Kulkarni', company: 'ElectroSupply India', tech: ['Zoho', 'Razorpay'], emailState: 'Verified ✓', emailTone: 'high', cScore: 86, pScore: 84, combined: 85, tier: 'high', signal: 'Zoho + High Invoice Volume', action: 'Replied ✓ (Stopped)' },
+      { name: 'Amit Kumar', company: 'Solo Tutor', tech: ['Framer'], emailState: 'Disposable Blocked', emailTone: 'anti', cScore: 20, pScore: 18, combined: 19, tier: 'anti', label: '19 Anti-ICP', signal: 'Not MSME Wholesale', action: 'Filtered Out' }
     ],
-    pitchLead: 'Rajesh Patel · Managing Director · Multi-Branch GSTN Filings',
-    analytics: { tracked: '42 Buyers', pitched: '42 Ready', contacted: '25 (60%)', replies: '10 (40% rate)', topRole: 'Managing Director (6)' },
+    pitchLead: 'Sunita Shah · Head of Accounts at Auto-Parts Hub · Uses Razorpay + Zoho',
+    analytics: {
+      tracked: '42 Buyers',
+      techMatched: '26 Razorpay / Zoho',
+      autoQueued: '25 Auto Day 3/7',
+      replies: '10 Replied (Auto-Stopped ✓)',
+      topStack: 'Razorpay + Zoho (62%)'
+    },
     pitches: {
       days: [
         {
-          emailSubject: 'gst reconciliation across surat branches',
-          emailBody: 'Hi Rajesh,\n\nManaging GST invoices and e-way bills across multiple wholesale branches in Tally usually eats up hours before every filing deadline.\n\nKhataFlow syncs directly with Tally so supplier ITC mismatches get flagged automatically in minutes.\n\nOpen to a quick walkthrough?\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
-          linkedinDm: 'Hi Rajesh, saw you run multi-branch operations in Surat. How much time does your accounts team spend matching e-way bills with Tally each week?',
-          whatsappOpener: 'Namaste Rajesh ji, saw your wholesale distribution setup. Quick question: does your accounts team still reconcile multi-branch GST invoices manually in Tally?'
+          emailSubject: 'gst & razorpay reconciliation at auto-parts hub',
+          emailBody: 'Hi Sunita,\n\nManaging dealer collections on Razorpay alongside GST e-way bills in Zoho usually eats up hours before every filing deadline.\n\nKhataFlow reconciles Razorpay settlements with GST invoices automatically in minutes.\n\nOpen to a quick walkthrough?\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
+          linkedinDm: 'Hi Sunita, saw Auto-Parts Hub runs Razorpay + Zoho for B2B collections. Curious how much time GST settlement matching takes each week?',
+          whatsappOpener: 'Namaste Sunita ji, saw your Razorpay + Zoho billing setup. Quick question: does your accounts team still match GST & dealer payments manually?'
         },
         {
-          emailSubject: 'Re: gst reconciliation across surat branches',
-          emailBody: 'Hi Rajesh,\n\nQuick second thought: textile MSMEs using Tally Prime usually connect 1 branch in 10 minutes first to catch pending ITC alerts before filing.\n\nWant me to share a 2-minute demo video?\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
-          linkedinDm: 'Hi Rajesh, following up quickly. Happy to send a 2-min Tally sync video built for multi-branch GST filing.',
-          whatsappOpener: 'Namaste Rajesh ji, quick follow-up: 1 branch connects with Tally in 10 mins to flag ITC mismatches automatically. Shall I send a short video?'
+          emailSubject: 'Re: gst & razorpay reconciliation at auto-parts hub',
+          emailBody: 'Hi Sunita,\n\nQuick second thought: wholesale distributors connect 1 branch in 10 minutes first to catch pending ITC mismatches automatically before filing.\n\nWant me to share a 2-minute demo video?\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
+          linkedinDm: 'Hi Sunita, following up quickly. Happy to send a 2-min demo built specifically for Razorpay + Zoho GST teams.',
+          whatsappOpener: 'Namaste Sunita ji, quick follow-up: 1 branch connects in 10 mins to auto-match Razorpay + GST invoices. Shall I send a short video?'
         },
         {
-          emailSubject: 'Re: gst reconciliation across surat branches',
-          emailBody: 'Hi Rajesh,\n\nClosing this out so I do not crowd your inbox. Feel free to reply anytime before next month\'s GST cycle if automated reconciliation sounds useful.\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
-          linkedinDm: 'Hi Rajesh, no pressure if timing is busy. Wishing your Surat operations a smooth month-end!',
-          whatsappOpener: 'Namaste Rajesh ji, closing this out respectfully. Ping me anytime before next filing cycle if helpful!'
+          emailSubject: 'Re: gst & razorpay reconciliation at auto-parts hub',
+          emailBody: 'Hi Sunita,\n\nClosing this out so I do not crowd your inbox. Feel free to reply anytime before next month\'s GST cycle if helpful.\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
+          linkedinDm: 'Hi Sunita, no pressure at all if timing is busy. Wishing your team a smooth month-end!',
+          whatsappOpener: 'Namaste Sunita ji, closing this out respectfully. Ping me anytime before next filing cycle!'
         }
       ]
     }
@@ -154,6 +234,7 @@ const SCENARIOS = {
 let activeScenario = 'sales';
 let activeMode = 'companies';
 let activePreviewDay = 0;
+let activeTechFilter = 'all';
 let previewStartedTracked = false;
 let formStartTracked = false;
 
@@ -200,6 +281,34 @@ function replayAnimation(el) {
   el.classList.add('preview-animate');
 }
 
+function renderTechFilterBar(s) {
+  const bar = $('prevTechFilterBar');
+  if (!bar) return;
+  const toolCounts = new Map();
+  for (const lead of s.leads) {
+    for (const t of lead.tech || []) {
+      toolCounts.set(t, (toolCounts.get(t) || 0) + 1);
+    }
+  }
+  const allTools = [...toolCounts.keys()];
+  if (activeTechFilter !== 'all' && !allTools.includes(activeTechFilter)) {
+    activeTechFilter = 'all';
+  }
+  const pills = ['all', ...allTools].map((tool) => {
+    const label = tool === 'all' ? `All Tech (${s.leads.length})` : `${tool} (${toolCounts.get(tool)})`;
+    const active = activeTechFilter === tool ? ' active' : '';
+    return `<button type="button" class="tech-filter-pill${active}" data-tech-filter="${tool}">${label}</button>`;
+  });
+  bar.innerHTML = pills.join('');
+  bar.querySelectorAll('.tech-filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTechFilter = btn.dataset.techFilter || 'all';
+      renderPreview();
+      trackEvent('preview_tech_filter_used', { tool: activeTechFilter });
+    });
+  });
+}
+
 function renderPreview() {
   const s = SCENARIOS[activeScenario];
   $('prevProductName').textContent = s.name;
@@ -220,6 +329,9 @@ function renderPreview() {
           </div>
           <span class="score-pill score-${c.tier}" data-count="${c.score}">${c.score}</span>
         </div>
+        <div class="tech-tag-row">
+          ${(c.tech || []).map((t) => `<span class="tech-pill">${t}</span>`).join('')}
+        </div>
         <p>${c.why}</p>
       </div>`
     )
@@ -235,17 +347,23 @@ function renderPreview() {
     )
     .join('');
 
-  $('prevScoreRows').innerHTML = s.leads
+  renderTechFilterBar(s);
+  const filteredLeads = activeTechFilter === 'all'
+    ? s.leads
+    : s.leads.filter((l) => (l.tech || []).includes(activeTechFilter));
+
+  $('prevScoreRows').innerHTML = filteredLeads
     .map(
       (l) => `
       <tr>
         <td data-label="Buyer"><strong>${l.name}</strong></td>
-        <td data-label="Company">${l.company}</td>
-        <td data-label="Job Title">${l.title}</td>
-        <td data-label="Company Fit"><span class="score-pill score-${l.tier}" data-count="${l.cScore}">${l.cScore}</span></td>
-        <td data-label="Person Fit"><span class="score-pill score-${l.tier}" data-count="${l.pScore}">${l.pScore}</span></td>
-        <td data-label="Combined"><span class="score-pill score-${l.tier}" data-count="${l.combined}" data-suffix="${l.label ? ' Anti-ICP' : '/100'}">${l.label || `${l.combined}/100`}</span></td>
-        <td data-label="Buying Signal">${l.signal}</td>
+        <td data-label="Company & Stack">
+          <div>${l.company}</div>
+          <div class="tech-tag-row" style="margin-top:4px">${(l.tech || []).slice(0, 3).map((t) => `<span class="tech-pill">${t}</span>`).join('')}</div>
+        </td>
+        <td data-label="Email Status"><span class="score-pill score-${l.emailTone || 'high'}">${l.emailState}</span></td>
+        <td data-label="Combined Fit"><span class="score-pill score-${l.tier}" data-count="${l.combined}" data-suffix="${l.label ? ' Anti-ICP' : '/100'}">${l.label || `${l.combined}/100`}</span></td>
+        <td data-label="Signal">${l.signal}</td>
         <td data-label="Next Action"><span class="action-chip">${l.action}</span></td>
       </tr>`
     )
@@ -277,10 +395,10 @@ function renderPreview() {
   if ($('prevAnalyticsCards') && s.analytics) {
     $('prevAnalyticsCards').innerHTML = `
       <div class="mini-stat-card"><small>Buyers Tracked</small><strong>${s.analytics.tracked}</strong></div>
-      <div class="mini-stat-card"><small>3-Step Sequences Ready</small><strong style="color:var(--purple)">${s.analytics.pitched}</strong></div>
-      <div class="mini-stat-card"><small>Contacted</small><strong>${s.analytics.contacted}</strong></div>
-      <div class="mini-stat-card"><small>Replies &amp; Meetings</small><strong style="color:var(--green)">${s.analytics.replies}</strong></div>
-      <div class="mini-stat-card"><small>Top Converting Role</small><strong style="font-size:15px">${s.analytics.topRole}</strong></div>
+      <div class="mini-stat-card"><small>Tech-Stack Matched</small><strong class="accent-mint">${s.analytics.techMatched}</strong></div>
+      <div class="mini-stat-card"><small>Auto Day 3/7 Queue</small><strong class="accent-purple">${s.analytics.autoQueued}</strong></div>
+      <div class="mini-stat-card"><small>Inbox Reply Auto-Stop</small><strong class="accent-mint">${s.analytics.replies}</strong></div>
+      <div class="mini-stat-card"><small>Top Winning Stack</small><strong style="font-size:15px">${s.analytics.topStack}</strong></div>
     `;
   }
 
@@ -319,6 +437,7 @@ document.querySelectorAll('.scenario-btn').forEach((btn) => {
     document.querySelectorAll('.scenario-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     activeScenario = btn.dataset.scenario;
+    activeTechFilter = 'all';
     renderPreview();
     if (!previewStartedTracked) {
       previewStartedTracked = true;
@@ -388,9 +507,7 @@ document.querySelectorAll('[data-track]').forEach((el) => {
   el.addEventListener('click', () => trackEvent(el.dataset.track));
 });
 
-// Optional external webhook (e.g. Formspree / Make / n8n)
 const INQUIRY_WEBHOOK_URL = '';
-
 const form = $('inquiryForm');
 const successBox = $('inqSuccess');
 let lastSummary = '';
