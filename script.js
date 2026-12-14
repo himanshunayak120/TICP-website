@@ -758,15 +758,18 @@ form.addEventListener('submit', async (e) => {
   const payload = {
     name: $('inqName').value.trim(),
     email: $('inqEmail').value.trim(),
+    phone: $('inqPhone').value.trim(),
     company: $('inqCompany').value.trim(),
     role: $('inqRole').value,
     product_notes: $('inqProduct').value.trim(),
     submittedAt: new Date().toISOString()
   };
 
+  const phoneDigits = payload.phone.replace(/[^\d]/g, '');
   const valid =
     payload.name.length >= 2 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) &&
+    phoneDigits.length >= 7 &&
     payload.company.length >= 4 &&
     payload.company.includes('.') &&
     payload.product_notes.length >= 8;
@@ -806,6 +809,7 @@ form.addEventListener('submit', async (e) => {
   lastSummary = [
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
+    `Phone / WhatsApp: ${payload.phone}`,
     `Product / Website: ${payload.company}`,
     `Role: ${payload.role}`,
     `Target Customers: ${payload.product_notes}`
