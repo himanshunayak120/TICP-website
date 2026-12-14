@@ -509,17 +509,231 @@ renderPreview();
   });
 })();
 
-// Cursor-reactive radial spotlight across feature & company cards
-(function setupCardSpotlights() {
-  if (prefersReducedMotion()) return;
-  const selector = '.trust-item, .deliv-card, .step-card, .preview-company-card, .audience-card, .roadmap-item';
-  document.addEventListener('pointermove', (e) => {
-    const card = e.target && e.target.closest ? e.target.closest(selector) : null;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+// Real-time 3D interactive signal mesh & orbital ring backdrop in Hero
+(function initHero3DCanvas() {
+  const canvas = $('hero3dCanvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const nodes = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const sphereCount = 46;
+  for (let i = 0; i < sphereCount; i++) {
+    const y = 1 - (i / (sphereCount - 1)) * 2;
+    const radius = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = golden * i;
+    nodes.push({
+      x: Math.cos(theta) * radius,
+      y,
+      z: Math.sin(theta) * radius,
+      kind: i % 3 === 0 ? 'mint' : i % 2 === 0 ? 'violet' : 'cyan',
+      ring: false,
+      size: i % 4 === 0 ? 3.2 : 2.1
+    });
+  }
+
+  const ringCount = 28;
+  for (let i = 0; i < ringCount; i++) {
+    const a = (i / ringCount) * Math.PI * 2;
+    const r = 1.48;
+    const tilt = 0.55;
+    const rx = Math.cos(a) * r;
+    const ry = Math.sin(a) * r * Math.sin(tilt);
+    const rz = Math.sin(a) * r * Math.cos(tilt);
+    nodes.push({
+      x: rx,
+      y: ry,
+      z: rz,
+      kind: i % 2 === 0 ? 'mint' : 'violet',
+      ring: true,
+      size: i % 3 === 0 ? 2.8 : 1.7
+    });
+  }
+
+  const edges = [];
+  for (let i = 0; i < sphereCount; i++) {
+    for (let j = i + 1; j < sphereCount; j++) {
+      const dx = nodes[i].x - nodes[j].x;
+      const dy = nodes[i].y - nodes[j].y;
+      const dz = nodes[i].z - nodes[j].z;
+      if (dx * dx + dy * dy + dz * dz < 0.62) edges.push([i, j]);
+    }
+  }
+
+  let width = 0;
+  let height = 0;
+  let rotY = 0.45;
+  let rotX = 0.28;
+  let mouseX = 0;
+  let mouseY = 0;
+
+  function resize() {
+    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(320, Math.round(rect.width));
+    height = Math.max(320, Math.round(rect.height));
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function project(p, sinY, cosY, sinX, cosX, scaleR, cx, cy) {
+    const x1 = p.x * cosY - p.z * sinY;
+    const z1 = p.z * cosY + p.x * sinY;
+    const y2 = p.y * cosX - z1 * sinX;
+    const z2 = z1 * cosX + p.y * sinX;
+    const fov = 4.2;
+    const persp = fov / (fov + z2 + 1.4);
+    return {
+      sx: cx + x1 * scaleR * persp,
+      sy: cy + y2 * scaleR * persp,
+      depth: z2,
+      persp,
+      kind: p.kind,
+      ring: p.ring,
+      size: p.size
+    };
+  }
+
+  function renderFrame() {
+    ctx.clearRect(0, 0, width, height);
+    const scaleR = Math.min(width * 0.42, height * 0.46, 330);
+    const cx = width * 0.5;
+    const cy = Math.min(height * 0.43, 300);
+
+    const curRotY = rotY + mouseX * 0.45;
+    const curRotX = rotX + mouseY * 0.3;
+    const sinY = Math.sin(curRotY);
+    const cosY = Math.cos(curRotY);
+    const sinX = Math.sin(curRotX);
+    const cosX = Math.cos(curRotX);
+
+    const proj = nodes.map((n) => project(n, sinY, cosY, sinX, cosX, scaleR, cx, cy));
+
+    // Draw subtle 3D mesh edges first
+    ctx.lineWidth = 1;
+    for (const [i, j] of edges) {
+      const a = proj[i];
+      const b = proj[j];
+      const avgDepth = (a.depth + b.depth) * 0.5;
+      const alpha = Math.max(0.03, Math.min(0.24, (1.2 - avgDepth) * 0.11));
+      ctx.strokeStyle = i % 2 === 0
+        ? `rgba(167, 139, 250, ${alpha.toFixed(3)})`
+        : `rgba(24, 216, 146, ${(alpha * 0.85).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(b.sx, b.sy);
+      ctx.stroke();
+    }
+
+    // Depth-sorted luminous 3D particles
+    const sorted = [...proj].sort((a, b) => b.depth - a.depth);
+    for (const pt of sorted) {
+      const alpha = Math.max(0.14, Math.min(0.82, (1.3 - pt.depth) * 0.34));
+      const r = pt.size * pt.persp * 1.15;
+      const rgb = pt.kind === 'mint'
+        ? '24, 216, 146'
+        : pt.kind === 'cyan'
+          ? '56, 189, 248'
+          : '167, 139, 250';
+      ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  resize();
+  renderFrame();
+  window.addEventListener('resize', () => {
+    resize();
+    renderFrame();
   }, { passive: true });
+
+  if (prefersReducedMotion()) return;
+
+  const heroEl = canvas.parentElement;
+  if (heroEl) {
+    heroEl.addEventListener('pointermove', (e) => {
+      const rect = heroEl.getBoundingClientRect();
+      mouseX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+      mouseY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', () => {
+      mouseX *= 0.25;
+      mouseY *= 0.25;
+    });
+  }
+
+  let lastT = performance.now();
+  function animate(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (!document.hidden) {
+      rotY += dt * 0.22;
+      rotX += Math.sin(now * 0.00045) * dt * 0.04;
+      renderFrame();
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+})();
+
+// Cursor-reactive radial spotlight + 3D perspective tilt across cards & preview stage
+(function setup3DInteractions() {
+  if (prefersReducedMotion()) return;
+  const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cardSelector = '.trust-item, .deliv-card, .step-card, .preview-company-card, .audience-card, .roadmap-item';
+
+  document.addEventListener('pointermove', (e) => {
+    const target = e.target;
+    const card = target && target.closest ? target.closest(cardSelector) : null;
+    if (card) {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+      const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      if (canHover) {
+        card.classList.add('is-tilting');
+        card.style.setProperty('--rx', `${((0.5 - py) * 11).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((px - 0.5) * 11).toFixed(2)}deg`);
+        card.style.setProperty('--ty', '-4px');
+        card.style.setProperty('--sc', '1.015');
+      }
+    }
+  }, { passive: true });
+
+  if (canHover) {
+    document.addEventListener('pointerout', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest(cardSelector) : null;
+      if (!card) return;
+      if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+      card.style.setProperty('--ty', '0px');
+      card.style.setProperty('--sc', '1');
+    }, { passive: true });
+
+    const previewShell = document.querySelector('.preview-shell');
+    if (previewShell) {
+      previewShell.addEventListener('pointermove', (e) => {
+        const rect = previewShell.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+        previewShell.classList.add('is-tilting');
+        previewShell.style.setProperty('--rx', `${((0.5 - py) * 2.4).toFixed(2)}deg`);
+        previewShell.style.setProperty('--ry', `${((px - 0.5) * 2.4).toFixed(2)}deg`);
+      }, { passive: true });
+      previewShell.addEventListener('pointerleave', () => {
+        previewShell.classList.remove('is-tilting');
+        previewShell.style.setProperty('--rx', '0deg');
+        previewShell.style.setProperty('--ry', '0deg');
+      });
+    }
+  }
 })();
 
 // Track CTA clicks
