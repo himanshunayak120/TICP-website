@@ -27,11 +27,28 @@ const SCENARIOS = {
       { name: 'Kabir Mehta', company: 'Local Agency', title: 'Sales Intern', cScore: 30, pScore: 18, combined: 20, tier: 'anti', label: '20 Anti-ICP', signal: 'None', action: 'Excluded (Anti-ICP)' }
     ],
     pitchLead: 'Ankit Verma · Founder & CEO at Sprinto · Hiring 4 Account Executives',
+    analytics: { tracked: '40 Buyers', pitched: '40 Ready', contacted: '18 (45%)', replies: '6 (33% rate)', topRole: 'Founder & CEO (4)' },
     pitches: {
-      emailSubject: 'scaling outbound reps at sprinto',
-      emailBody: 'Hi Ankit, saw Sprinto is adding Account Executives right now. Once teams move past founder-led deals, onboarding new reps usually slows down when everyone uses different targeting criteria. We help B2B teams turn product clarity into repeatable outbound playbooks so new reps ramp faster. Open to comparing notes?',
-      linkedinDm: 'Hi Ankit, noticed Sprinto is hiring AEs in India. Congrats on the momentum. Curious how you are standardizing target-account selection across the new reps?',
-      whatsappOpener: 'Hi Ankit, quick note seeing Sprinto add outbound reps. Happy to share how SaaS teams tighten account scoring during rep onboarding if helpful.'
+      days: [
+        {
+          emailSubject: 'scaling outbound reps at sprinto',
+          emailBody: 'Hi Ankit,\n\nSaw Sprinto is adding Account Executives right now. Once teams move past founder-led deals, onboarding new reps usually slows down when everyone uses different targeting criteria.\n\nWe help B2B teams turn product clarity into repeatable outbound playbooks so new reps ramp faster.\n\nOpen to comparing notes?\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
+          linkedinDm: 'Hi Ankit, noticed Sprinto is hiring AEs in India. Congrats on the momentum. Curious how you are standardizing target-account selection across the new reps?',
+          whatsappOpener: 'Hi Ankit, quick note seeing Sprinto add outbound reps. Happy to share how SaaS teams tighten account scoring during rep onboarding if helpful.'
+        },
+        {
+          emailSubject: 'Re: scaling outbound reps at sprinto',
+          emailBody: 'Hi Ankit,\n\nOne quick concrete example alongside my earlier note: teams at Sprinto\'s stage usually pilot repeatable account scoring on 1 outbound pod first before rolling it out across all AEs.\n\nWorth sending a 3-bullet breakdown?\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
+          linkedinDm: 'Hi Ankit, quick follow-up. Most SaaS leaders test our scoring on 1 rep pod in week one without changing CRM tools. Open to a 3-line summary?',
+          whatsappOpener: 'Hi Ankit, quick follow-up for Sprinto: happy to share a 60-sec snapshot on standardizing rep targeting if that helps this month.'
+        },
+        {
+          emailSubject: 'Re: scaling outbound reps at sprinto',
+          emailBody: 'Hi Ankit,\n\nClosing the loop so I do not crowd your inbox. If AE onboarding playbooks are not a focus right now at Sprinto, completely understand.\n\nHappy to share notes anytime timing fits.\n\nBest regards,\nRohan Sharma\nManaging Partner, RevenueShoot\nhttps://revenueshoot.example',
+          linkedinDm: 'Hi Ankit, no rush at all if this is not a priority right now. Happy to stay connected here either way.',
+          whatsappOpener: 'Hi Ankit, closing this out so I respect your time. Ping me anytime Sprinto revisits AE outbound ramp!'
+        }
+      ]
     }
   },
   digital: {
@@ -59,11 +76,28 @@ const SCENARIOS = {
       { name: 'Neha Joshi', company: 'Local Bakery', title: 'Freelance Designer', cScore: 22, pScore: 15, combined: 18, tier: 'anti', label: '18 Anti-ICP', signal: 'None', action: 'Excluded (Anti-ICP)' }
     ],
     pitchLead: 'Priya Nair · Head of SEO & Growth at Nykaa · Category Expansion',
+    analytics: { tracked: '45 Buyers', pitched: '45 Ready', contacted: '22 (49%)', replies: '8 (36% rate)', topRole: 'Head of SEO (5)' },
     pitches: {
-      emailSubject: 'organic category share at nykaa',
-      emailBody: 'Hi Priya, saw Nykaa expanding new beauty subcategories this quarter. At that scale it gets tricky spotting which rival domains are capturing non-branded search before quarterly reviews. We built Similarweb to show live competitor keyword and referral share in one view. Worth a 10-minute look?',
-      linkedinDm: 'Hi Priya, noticed Nykaa pushing into new categories. Are you tracking competitor organic share weekly or mostly manually right now?',
-      whatsappOpener: 'Hi Priya, quick question on how your SEO team benchmarks category traffic shifts at Nykaa. Happy to send a 2-minute sample comparison.'
+      days: [
+        {
+          emailSubject: 'organic category share at nykaa',
+          emailBody: 'Hi Priya,\n\nSaw Nykaa expanding new beauty subcategories this quarter. At that scale it gets tricky spotting which rival domains are capturing non-branded search before quarterly reviews.\n\nWe built Similarweb to show live competitor keyword and referral share in one view.\n\nWorth a 2-minute breakdown?\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
+          linkedinDm: 'Hi Priya, noticed Nykaa pushing into new categories. Are you tracking competitor organic share weekly or mostly manually right now?',
+          whatsappOpener: 'Hi Priya, quick question on how your SEO team benchmarks category traffic shifts at Nykaa. Happy to send a 2-minute sample comparison.'
+        },
+        {
+          emailSubject: 'Re: organic category share at nykaa',
+          emailBody: 'Hi Priya,\n\nWanted to share one quick angle: ecommerce SEO teams usually pull non-branded category gaps for 3 top rivals first to prioritize quick traffic wins.\n\nHappy to generate a sample snapshot for Nykaa if helpful.\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
+          linkedinDm: 'Hi Priya, following up quickly. Happy to send a 3-competitor organic traffic snapshot for Nykaa if your team reviews category share this week.',
+          whatsappOpener: 'Hi Priya, quick nudge: can drop a 2-min traffic gap snapshot for Nykaa\'s newest category whenever useful.'
+        },
+        {
+          emailSubject: 'Re: organic category share at nykaa',
+          emailBody: 'Hi Priya,\n\nKeeping this short so I do not crowd your inbox. Feel free to reply anytime if competitor traffic benchmarking moves onto Nykaa\'s radar later this quarter.\n\nBest regards,\nAnanya Rao\nEnterprise GTM, Similarweb\nhttps://similarweb.example',
+          linkedinDm: 'Hi Priya, closing the loop here so I respect your time. Wishing you and the Nykaa growth team a strong quarter!',
+          whatsappOpener: 'Hi Priya, no worries at all if timing is busy. Reach out anytime if Nykaa wants a fresh market share view.'
+        }
+      ]
     }
   },
   msme: {
@@ -91,17 +125,35 @@ const SCENARIOS = {
       { name: 'Amit Kumar', company: 'Solo Consultancy', title: 'Freelance Tutor', cScore: 20, pScore: 18, combined: 19, tier: 'anti', label: '19 Anti-ICP', signal: 'None', action: 'Excluded (Anti-ICP)' }
     ],
     pitchLead: 'Rajesh Patel · Managing Director · Multi-Branch GSTN Filings',
+    analytics: { tracked: '42 Buyers', pitched: '42 Ready', contacted: '25 (60%)', replies: '10 (40% rate)', topRole: 'Managing Director (6)' },
     pitches: {
-      emailSubject: 'gst reconciliation across surat branches',
-      emailBody: 'Hi Rajesh, managing GST invoices and e-way bills across multiple wholesale branches in Tally usually eats up hours before every filing deadline. KhataFlow syncs directly with Tally so supplier ITC mismatches get flagged automatically in minutes. Open to a quick walkthrough?',
-      linkedinDm: 'Hi Rajesh, saw you run multi-branch operations in Surat. How much time does your accounts team spend matching e-way bills with Tally each week?',
-      whatsappOpener: 'Namaste Rajesh ji, saw your wholesale distribution setup. Quick question: does your accounts team still reconcile multi-branch GST invoices manually in Tally?'
+      days: [
+        {
+          emailSubject: 'gst reconciliation across surat branches',
+          emailBody: 'Hi Rajesh,\n\nManaging GST invoices and e-way bills across multiple wholesale branches in Tally usually eats up hours before every filing deadline.\n\nKhataFlow syncs directly with Tally so supplier ITC mismatches get flagged automatically in minutes.\n\nOpen to a quick walkthrough?\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
+          linkedinDm: 'Hi Rajesh, saw you run multi-branch operations in Surat. How much time does your accounts team spend matching e-way bills with Tally each week?',
+          whatsappOpener: 'Namaste Rajesh ji, saw your wholesale distribution setup. Quick question: does your accounts team still reconcile multi-branch GST invoices manually in Tally?'
+        },
+        {
+          emailSubject: 'Re: gst reconciliation across surat branches',
+          emailBody: 'Hi Rajesh,\n\nQuick second thought: textile MSMEs using Tally Prime usually connect 1 branch in 10 minutes first to catch pending ITC alerts before filing.\n\nWant me to share a 2-minute demo video?\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
+          linkedinDm: 'Hi Rajesh, following up quickly. Happy to send a 2-min Tally sync video built for multi-branch GST filing.',
+          whatsappOpener: 'Namaste Rajesh ji, quick follow-up: 1 branch connects with Tally in 10 mins to flag ITC mismatches automatically. Shall I send a short video?'
+        },
+        {
+          emailSubject: 'Re: gst reconciliation across surat branches',
+          emailBody: 'Hi Rajesh,\n\nClosing this out so I do not crowd your inbox. Feel free to reply anytime before next month\'s GST cycle if automated reconciliation sounds useful.\n\nBest regards,\nKunal Joshi\nFounder, KhataFlow\nhttps://khataflow.example.in',
+          linkedinDm: 'Hi Rajesh, no pressure if timing is busy. Wishing your Surat operations a smooth month-end!',
+          whatsappOpener: 'Namaste Rajesh ji, closing this out respectfully. Ping me anytime before next filing cycle if helpful!'
+        }
+      ]
     }
   }
 };
 
 let activeScenario = 'sales';
 let activeMode = 'companies';
+let activePreviewDay = 0;
 let previewStartedTracked = false;
 let formStartTracked = false;
 
@@ -199,36 +251,68 @@ function renderPreview() {
     )
     .join('');
 
-  $('prevPitchHeader').innerHTML = `<strong>Sample Grounded Outreach:</strong> <span>${s.pitchLead}</span>`;
+  const dayPack = s.pitches.days[activePreviewDay] || s.pitches.days[0];
+  const dayLabel = ['Day 1 · Opener', 'Day 3 · Follow-Up', 'Day 7 · Close'][activePreviewDay] || 'Day 1 · Opener';
+  document.querySelectorAll('.mini-day-btn').forEach((b) => {
+    b.classList.toggle('active', Number(b.dataset.prevDay) === activePreviewDay);
+  });
+
+  $('prevPitchHeader').innerHTML = `<strong>Sample 3-Step Sequence (${dayLabel}):</strong> <span>${s.pitchLead}</span>`;
   $('prevPitchCards').innerHTML = `
     <div class="pitch-mini">
-      <small>Cold Email</small>
-      <div class="pitch-mini-sub">Subject: ${s.pitches.emailSubject}</div>
-      <p>${s.pitches.emailBody}</p>
+      <small>Cold Email (${dayLabel.split(' ')[0]} ${dayLabel.split(' ')[1]})</small>
+      <div class="pitch-mini-sub">Subject: ${dayPack.emailSubject}</div>
+      <pre>${dayPack.emailBody}</pre>
     </div>
     <div class="pitch-mini">
-      <small>LinkedIn DM / Note</small>
-      <p>${s.pitches.linkedinDm}</p>
+      <small>LinkedIn DM (${dayLabel.split(' ')[0]} ${dayLabel.split(' ')[1]})</small>
+      <p>${dayPack.linkedinDm}</p>
     </div>
     <div class="pitch-mini">
-      <small>WhatsApp Opener</small>
-      <p>${s.pitches.whatsappOpener}</p>
+      <small>WhatsApp (${dayLabel.split(' ')[0]} ${dayLabel.split(' ')[1]})</small>
+      <p>${dayPack.whatsappOpener}</p>
     </div>
   `;
+
+  if ($('prevAnalyticsCards') && s.analytics) {
+    $('prevAnalyticsCards').innerHTML = `
+      <div class="mini-stat-card"><small>Buyers Tracked (Extension 40+)</small><strong>${s.analytics.tracked}</strong></div>
+      <div class="mini-stat-card"><small>3-Step Sequences Ready</small><strong style="color:var(--purple)">${s.analytics.pitched}</strong></div>
+      <div class="mini-stat-card"><small>Contacted</small><strong>${s.analytics.contacted}</strong></div>
+      <div class="mini-stat-card"><small>Replies &amp; Meetings</small><strong style="color:var(--green)">${s.analytics.replies}</strong></div>
+      <div class="mini-stat-card"><small>Top Converting Role</small><strong style="font-size:15px">${s.analytics.topRole}</strong></div>
+    `;
+  }
 
   const paneCompanies = $('previewPaneCompanies');
   const paneIcp = $('previewPaneIcp');
   const panePitch = $('previewPanePitch');
+  const paneAnalytics = $('previewPaneAnalytics');
   paneCompanies.classList.toggle('hidden', activeMode !== 'companies');
   paneIcp.classList.toggle('hidden', activeMode !== 'icp');
   panePitch.classList.toggle('hidden', activeMode !== 'pitch');
+  if (paneAnalytics) paneAnalytics.classList.toggle('hidden', activeMode !== 'analytics');
 
-  const activePane = activeMode === 'companies' ? paneCompanies : activeMode === 'icp' ? paneIcp : panePitch;
+  const activePane =
+    activeMode === 'companies'
+      ? paneCompanies
+      : activeMode === 'icp'
+        ? paneIcp
+        : activeMode === 'analytics'
+          ? paneAnalytics
+          : panePitch;
   replayAnimation(activePane);
   activePane.querySelectorAll('[data-count]').forEach((pill) => {
     animateCount(pill, pill.dataset.count, pill.dataset.suffix || '');
   });
 }
+
+document.querySelectorAll('.mini-day-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activePreviewDay = Number(btn.dataset.prevDay) || 0;
+    renderPreview();
+  });
+});
 
 document.querySelectorAll('.scenario-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -332,7 +416,8 @@ form.addEventListener('submit', async (e) => {
   const valid =
     payload.name.length >= 2 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) &&
-    payload.company.length >= 2 &&
+    payload.company.length >= 4 &&
+    payload.company.includes('.') &&
     payload.product_notes.length >= 8;
   $('inqError').classList.toggle('hidden', valid);
   if (!valid) return;

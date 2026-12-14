@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <header class="nav-wrap">
@@ -70,10 +70,10 @@
         <p class="access-note">Private beta for B2B founders, GTM consultants, SaaS sales teams, and lead-gen agencies.</p>
 
         <div class="trust-strip">
-          <div class="trust-item"><strong>Product Knowledge In</strong><span>Zero manual filter guesswork</span></div>
-          <div class="trust-item"><strong>1-Click LinkedIn Capture</strong><span>Chrome Extension import, zero bots</span></div>
-          <div class="trust-item"><strong>0 to 100 Fit Scoring</strong><span>Person Fit + Company Fit + Signals</span></div>
-          <div class="trust-item"><strong>Human First Messages</strong><span>Cold Email, LinkedIn DM &amp; WhatsApp</span></div>
+          <div class="trust-item"><strong>Website + Product Brief</strong><span>Grounded AI understanding</span></div>
+          <div class="trust-item"><strong>CRM Sidebar &amp; 40+ AI Scoring</strong><span>Dedicated pages &amp; batch scoring</span></div>
+          <div class="trust-item"><strong>3-Step Multi-Channel Copy</strong><span>Day 1 / 3 / 7 Email, LinkedIn &amp; WhatsApp</span></div>
+          <div class="trust-item"><strong>Signature &amp; Reply Tracker</strong><span>Branded sign-off + funnel analytics</span></div>
         </div>
       </div>
     </section>
@@ -96,13 +96,22 @@
               <button class="scenario-btn" data-scenario="msme">India MSME GST SaaS</button>
             </div>
             <div class="preview-mode-toggle">
-              <button class="mode-btn active" data-mode="companies">1. Companies &amp; Signals</button>
+              <button class="mode-btn active" data-mode="companies">1. Companies</button>
               <button class="mode-btn" data-mode="icp">2. Buyers &amp; Scores</button>
-              <button class="mode-btn" data-mode="pitch">3. Human Outreach</button>
+              <button class="mode-btn" data-mode="pitch">3. 3-Step Outreach</button>
+              <button class="mode-btn" data-mode="analytics">4. Analytics</button>
             </div>
           </div>
 
           <div class="preview-body">
+            <div class="preview-crm-strip" aria-hidden="true">
+              <span>CRM Sidebar Pages:</span>
+              <span class="crm-pill">1. Product Setup</span>
+              <span class="crm-pill">2. Target Companies</span>
+              <span class="crm-pill">3. Buyers &amp; AI Scoring</span>
+              <span class="crm-pill">4. Outreach &amp; Signature</span>
+              <span class="crm-pill">5. Analytics &amp; Trainer</span>
+            </div>
             <div class="preview-input-strip">
               <div>
                 <small>Product Knowledge Input</small>
@@ -162,7 +171,20 @@
             <!-- TAB 3 VIEW -->
             <div id="previewPanePitch" class="hidden">
               <div class="pitch-preview-head" id="prevPitchHeader"></div>
+              <div class="mini-seq-bar">
+                <div class="mini-day-pills" role="tablist" aria-label="Sequence day preview">
+                  <button type="button" class="mini-day-btn active" data-prev-day="0">Day 1 &middot; Opener</button>
+                  <button type="button" class="mini-day-btn" data-prev-day="1">Day 3 &middot; Follow-Up</button>
+                  <button type="button" class="mini-day-btn" data-prev-day="2">Day 7 &middot; Close</button>
+                </div>
+                <span class="mini-sig-pill">Includes Custom Email Signature (Name &middot; Title &middot; Company &middot; Website)</span>
+              </div>
               <div class="pitch-preview-grid" id="prevPitchCards"></div>
+            </div>
+
+            <!-- TAB 4 VIEW -->
+            <div id="previewPaneAnalytics" class="hidden">
+              <div class="mini-analytics-grid" id="prevAnalyticsCards"></div>
             </div>
           </div>
         </div>
@@ -182,42 +204,42 @@
           <article class="deliv-card">
             <span class="deliv-tag">Strategy</span>
             <h3>Company ICP &amp; Anti-ICP</h3>
-            <p>Best-fit industries, employee ranges, target geographies, buying signals, and companies to exclude.</p>
+            <p>Reads your product website &amp; summary to map best-fit industries, sizes, signals, and exclusions.</p>
           </article>
           <article class="deliv-card">
             <span class="deliv-tag">Accounts</span>
             <h3>Target Company Shortlist</h3>
-            <p>Real example accounts matching your region scored 0 to 100 with transparent reasoning.</p>
-          </article>
-          <article class="deliv-card">
-            <span class="deliv-tag">Personas</span>
-            <h3>Buying Committee Map</h3>
-            <p>Exact Pain Owner, Budget Owner, Decision-Maker, and Champion roles with clean LinkedIn queries.</p>
+            <p>Discovered target companies with live Google News hiring &amp; funding triggers scored 0 to 100.</p>
           </article>
           <article class="deliv-card">
             <span class="deliv-tag">Capture</span>
-            <h3>1-Click LinkedIn Buyer Import</h3>
-            <p>Select matching buyers directly on LinkedIn search cards via Chrome Extension, CSV, or paste.</p>
+            <h3>40+ Lead LinkedIn Import</h3>
+            <p>Select dozens of decision-makers directly on LinkedIn with our Chrome Extension, CSV, or auto-discovery.</p>
           </article>
           <article class="deliv-card">
-            <span class="deliv-tag">Scoring</span>
-            <h3>Combined 0 to 100 Ranking</h3>
-            <p>Person Fit and Company Fit combined into one clear score, with interns and non-buyers filtered out.</p>
+            <span class="deliv-tag">AI Scoring</span>
+            <h3>Full-List Batch AI Scoring</h3>
+            <p>Scores every single lead in chunks with a live progress tracker&mdash;never cut off at 20 rows.</p>
           </article>
           <article class="deliv-card">
-            <span class="deliv-tag">Signals</span>
-            <h3>Live Buying Signals &amp; Intel</h3>
-            <p>Public Google News funding, hiring, leadership, and expansion signals plus India registry links.</p>
+            <span class="deliv-tag">Sequences</span>
+            <h3>3-Step Multi-Channel Copy</h3>
+            <p>Day 1, Day 3 &amp; Day 7 outreach across Email, LinkedIn DM &amp; WhatsApp, with version history &amp; feedback edits.</p>
           </article>
           <article class="deliv-card">
-            <span class="deliv-tag">Contacts</span>
-            <h3>Flexible Contact Enrichment</h3>
-            <p>Batch enrich unenriched buyers with Apollo BYOK, Hunter, or free DNS MX email pattern checks.</p>
+            <span class="deliv-tag">Branding</span>
+            <h3>Custom Email Signature</h3>
+            <p>Attach your Name, Job Title, Company &amp; Website automatically across all sequence steps and exports.</p>
           </article>
           <article class="deliv-card">
-            <span class="deliv-tag">Outreach</span>
-            <h3>Human First-Touch Copy</h3>
-            <p>Plain-spoken Cold Email, LinkedIn DM, and WhatsApp opener per buyer with zero AI clichés or em-dashes.</p>
+            <span class="deliv-tag">Pipeline</span>
+            <h3>CRM Status &amp; Reply Analytics</h3>
+            <p>Track New &rarr; Contacted &rarr; Replied &rarr; Meeting Booked &rarr; Won with live reply rates &amp; Daily AI learning.</p>
+          </article>
+          <article class="deliv-card">
+            <span class="deliv-tag">Governance</span>
+            <h3>Multi-Page CRM &amp; Team Roles</h3>
+            <p>Clean left-sidebar CRM workspace, Owner/Client Admin/User powers, 7-day trials &amp; Apollo BYOK.</p>
           </article>
         </div>
       </div>
@@ -228,35 +250,35 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How It Works</p>
-          <h2>One guided flow from product brief to first message</h2>
-          <p>Research your market, confirm who fits, capture real buyers on LinkedIn, and send personal outreach from one saved workspace.</p>
+          <h2>5 simple CRM pages from product website to booked meetings</h2>
+          <p>Switch effortlessly using the persistent left sidebar—each screen does one clear job without clutter.</p>
         </div>
 
         <div class="steps-grid steps-five">
           <article class="step-card">
             <span class="step-num">01</span>
-            <h3>Describe Your Product</h3>
-            <p>Enter product details, website, geography, pricing model, sales motion, and compliance hooks.</p>
+            <h3>Product Setup</h3>
+            <p>Enter product name, required website URL, target country, and description so AI reads your live site.</p>
           </article>
           <article class="step-card">
             <span class="step-num">02</span>
-            <h3>Confirm Company ICP</h3>
-            <p>Review suggested industries, employee ranges, buy signals, and Anti-ICP exclusions before searching.</p>
+            <h3>Target Companies</h3>
+            <p>Review your Company &amp; Buyer ICP, explore matching accounts, and check live news/hiring signals.</p>
           </article>
           <article class="step-card">
             <span class="step-num">03</span>
-            <h3>Discover Accounts</h3>
-            <p>Pull matching target companies, inspect public news signals, and check India Tofler/Tracxn/Zauba links.</p>
+            <h3>Buyers &amp; AI Scoring</h3>
+            <p>Import 40+ LinkedIn leads via Chrome Extension, run live batch AI scoring on all rows, and find emails.</p>
           </article>
           <article class="step-card">
             <span class="step-num">04</span>
-            <h3>Import &amp; Score Buyers</h3>
-            <p>Select leads on LinkedIn with the TrueICP extension, enrich emails in batches, and rank 0 to 100.</p>
+            <h3>3-Step Outreach &amp; Signature</h3>
+            <p>Customize Day 1/3/7 Email, LinkedIn DM &amp; WhatsApp sequences with version history and your signature.</p>
           </article>
           <article class="step-card">
             <span class="step-num">05</span>
-            <h3>Send Human Outreach</h3>
-            <p>Generate grounded Cold Email, LinkedIn DM, and WhatsApp openers and launch mail or WhatsApp in 1 click.</p>
+            <h3>Analytics &amp; AI Trainer</h3>
+            <p>Track pipeline statuses, reply rates, top converting roles, and run the Daily AI Pitch Trainer.</p>
           </article>
         </div>
       </div>
@@ -307,14 +329,14 @@
                 <td class="col-trueicp" data-label="TrueICP"><strong>$0 DNS MX pattern fallback + Apollo/Hunter BYOK</strong></td>
               </tr>
               <tr>
-                <td><strong>Human Outreach Copy</strong></td>
-                <td data-label="Apollo / Clay / Lemlist">Generic AI variables &amp; stiff templates</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Signal-backed Email, LinkedIn DM &amp; WhatsApp</strong></td>
+                <td><strong>Multi-Channel Sequences</strong></td>
+                <td data-label="Apollo / Clay / Lemlist">Manual templates &amp; robotic AI tokens</td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>3-step Email, LinkedIn &amp; WhatsApp + custom signature</strong></td>
               </tr>
               <tr>
-                <td><strong>Multi-Client &amp; Self-Hosted</strong></td>
+                <td><strong>CRM Pipeline &amp; Team RBAC</strong></td>
                 <td data-label="Apollo / Clay / Lemlist">Per-seat cloud pricing only</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Isolated per-user accounts + local/VPS option</strong></td>
+                <td class="col-trueicp" data-label="TrueICP"><strong>Status tracker, reply stats, 7-day trials &amp; isolated DB</strong></td>
               </tr>
             </tbody>
           </table>
@@ -370,15 +392,22 @@
               <div class="roadmap-item active">
                 <span class="stage-tag">Live Now</span>
                 <div>
-                  <strong>Stage 3 · Human Outreach &amp; Secure Multi-User Workspaces</strong>
-                  <p>Grounded Email, LinkedIn DM &amp; WhatsApp pitches per buyer plus encrypted BYOK keys in isolated SQLite accounts.</p>
+                  <strong>Stage 3 · 3-Step Sequences, Signatures &amp; CRM Analytics</strong>
+                  <p>Day 1/3/7 Email, LinkedIn &amp; WhatsApp sequences, custom signatures, version history, reply tracker &amp; Daily AI Trainer.</p>
+                </div>
+              </div>
+              <div class="roadmap-item active">
+                <span class="stage-tag">Live Now</span>
+                <div>
+                  <strong>Stage 4 · CRM Sidebar Workspace, Roles &amp; 7-Day Trials</strong>
+                  <p>Dedicated 5-page CRM sidebar navigation, Owner/Client Admin/User powers, monthly credits &amp; encrypted BYOK keys.</p>
                 </div>
               </div>
               <div class="roadmap-item">
                 <span class="stage-tag stage-next">Next</span>
                 <div>
-                  <strong>Stages 4 &amp; 5 · CRM Sync, Team Billing &amp; Closed-Deal Learning</strong>
-                  <p>HubSpot/Zoho export, agency team seats, client view links, and reply-outcome feedback into ICP scoring.</p>
+                  <strong>Stage 5 · Self-Serve Billing &amp; Native CRM Webhooks</strong>
+                  <p>Automated Stripe/Razorpay trial upgrades plus 1-click HubSpot, Zoho &amp; Smartlead sequence push.</p>
                 </div>
               </div>
             </div>
@@ -432,8 +461,8 @@
 
             <div class="form-row">
               <div class="field">
-                <label for="inqCompany">Product Name or Website *</label>
-                <input id="inqCompany" name="company" type="text" required placeholder="e.g. trueicp.com or Acme AI">
+                <label for="inqCompany">Product Website URL *</label>
+                <input id="inqCompany" name="company" type="text" required placeholder="e.g. https://yourproduct.com">
               </div>
               <div class="field">
                 <label for="inqRole">Your Role (Optional)</label>
@@ -496,6 +525,6 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=3"></script>
+  <script src="./script.js?v=4"></script>
 </body>
 </html>
