@@ -496,10 +496,30 @@ renderPreview();
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.04, rootMargin: '0px 0px -16px 0px' }
   );
 
-  targets.forEach((el) => observer.observe(el));
+  targets.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.96) {
+      el.classList.add('in-view');
+    } else {
+      observer.observe(el);
+    }
+  });
+})();
+
+// Cursor-reactive radial spotlight across feature & company cards
+(function setupCardSpotlights() {
+  if (prefersReducedMotion()) return;
+  const selector = '.trust-item, .deliv-card, .step-card, .preview-company-card, .audience-card, .roadmap-item';
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest(selector) : null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, { passive: true });
 })();
 
 // Track CTA clicks
