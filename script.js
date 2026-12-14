@@ -276,7 +276,7 @@ function renderPreview() {
 
   if ($('prevAnalyticsCards') && s.analytics) {
     $('prevAnalyticsCards').innerHTML = `
-      <div class="mini-stat-card"><small>Buyers Tracked (Extension 40+)</small><strong>${s.analytics.tracked}</strong></div>
+      <div class="mini-stat-card"><small>Buyers Tracked</small><strong>${s.analytics.tracked}</strong></div>
       <div class="mini-stat-card"><small>3-Step Sequences Ready</small><strong style="color:var(--purple)">${s.analytics.pitched}</strong></div>
       <div class="mini-stat-card"><small>Contacted</small><strong>${s.analytics.contacted}</strong></div>
       <div class="mini-stat-card"><small>Replies &amp; Meetings</small><strong style="color:var(--green)">${s.analytics.replies}</strong></div>
