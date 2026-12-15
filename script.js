@@ -467,13 +467,13 @@ renderPreview();
 // Scroll-triggered reveal animations
 (function setupScrollReveals() {
   const targets = [
-    ...document.querySelectorAll('.section-head, .preview-shell, .compare-wrap, .inquiry-card, .trust-box'),
-    ...document.querySelectorAll('.step-card, .deliv-card, .audience-card, .roadmap-item')
+    ...document.querySelectorAll('.section-head, .preview-shell, .compare-wrap, .pricing-controls, .pricing-value-banner, .inquiry-card, .trust-box'),
+    ...document.querySelectorAll('.step-card, .deliv-card, .pricing-card, .audience-card, .roadmap-item')
   ];
   if (!targets.length) return;
 
   targets.forEach((el) => el.classList.add('reveal'));
-  document.querySelectorAll('.steps-grid, .deliverables-grid, .audience-list, .roadmap-list, .trust-box').forEach((group) => {
+  document.querySelectorAll('.steps-grid, .deliverables-grid, .pricing-grid, .audience-list, .roadmap-list, .trust-box').forEach((group) => {
     [...group.children].forEach((child, idx) => {
       child.style.transitionDelay = `${idx * 65}ms`;
     });
@@ -684,7 +684,7 @@ renderPreview();
 (function setup3DInteractions() {
   if (prefersReducedMotion()) return;
   const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const cardSelector = '.trust-item, .deliv-card, .step-card, .preview-company-card, .audience-card, .roadmap-item';
+  const cardSelector = '.trust-item, .deliv-card, .step-card, .pricing-card, .preview-company-card, .audience-card, .roadmap-item';
 
   document.addEventListener('pointermove', (e) => {
     const target = e.target;
@@ -736,6 +736,54 @@ renderPreview();
   }
 })();
 
+// Interactive Pricing currency + billing toggle & plan selection
+(function setupPricingSection() {
+  let currency = 'usd';
+  let billing = 'monthly';
+
+  const updatePrices = () => {
+    document.querySelectorAll('[data-price-usd-m]').forEach((el) => {
+      const key = `price${currency === 'inr' ? 'Inr' : 'Usd'}${billing === 'yearly' ? 'Y' : 'M'}`;
+      if (el.dataset[key]) el.textContent = el.dataset[key];
+    });
+    document.querySelectorAll('.pricing-period[data-period-m]').forEach((el) => {
+      el.textContent = billing === 'yearly' ? el.dataset.periodY : el.dataset.periodM;
+    });
+  };
+
+  document.querySelectorAll('.pricing-toggle-btn[data-currency]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currency = btn.dataset.currency === 'inr' ? 'inr' : 'usd';
+      document.querySelectorAll('.pricing-toggle-btn[data-currency]').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      updatePrices();
+      trackEvent('pricing_currency_toggle', { currency });
+    });
+  });
+
+  document.querySelectorAll('.pricing-toggle-btn[data-billing]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      billing = btn.dataset.billing === 'yearly' ? 'yearly' : 'monthly';
+      document.querySelectorAll('.pricing-toggle-btn[data-billing]').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      updatePrices();
+      trackEvent('pricing_billing_toggle', { billing });
+    });
+  });
+
+  document.querySelectorAll('[data-select-plan]').forEach((cta) => {
+    cta.addEventListener('click', () => {
+      const planSelect = $('inqPlan');
+      const val = cta.dataset.selectPlan;
+      if (planSelect && val) {
+        planSelect.value = val;
+      }
+    });
+  });
+})();
+
 // Track CTA clicks
 document.querySelectorAll('[data-track]').forEach((el) => {
   el.addEventListener('click', () => trackEvent(el.dataset.track));
@@ -761,6 +809,7 @@ form.addEventListener('submit', async (e) => {
     phone: $('inqPhone').value.trim(),
     company: $('inqCompany').value.trim(),
     role: $('inqRole').value,
+    selected_plan: $('inqPlan')?.value || '',
     product_notes: $('inqProduct').value.trim(),
     submittedAt: new Date().toISOString()
   };
@@ -812,6 +861,7 @@ form.addEventListener('submit', async (e) => {
     `Phone / WhatsApp: ${payload.phone}`,
     `Product / Website: ${payload.company}`,
     `Role: ${payload.role}`,
+    `Interested Plan: ${payload.selected_plan || '7-Day Free Trial'}`,
     `Target Customers: ${payload.product_notes}`
   ].join('\n');
 
