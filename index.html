@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body>
   <header class="nav-wrap">
@@ -26,11 +26,8 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#preview">Live Preview</a>
-        <a href="#deliverables">Features</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#compare">Why TrueICP</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#roadmap">Roadmap</a>
+        <a href="#request-access">Get Audit</a>
       </nav>
 
       <div class="nav-actions">
@@ -43,11 +40,7 @@
     <div class="mobile-nav hidden" id="mobileNavDrawer" aria-label="Mobile navigation">
       <div class="container mobile-nav-inner">
         <a href="#preview" class="mobile-nav-link">Live Preview</a>
-        <a href="#deliverables" class="mobile-nav-link">Features</a>
         <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
-        <a href="#compare" class="mobile-nav-link">Why TrueICP</a>
-        <a href="#pricing" class="mobile-nav-link">Pricing</a>
-        <a href="#roadmap" class="mobile-nav-link">Roadmap</a>
         <a href="#request-access" class="btn btn-primary mobile-nav-link" style="width:100%" data-track="mobile_cta_click">Run My Product Audit &rarr;</a>
       </div>
     </div>
@@ -67,13 +60,12 @@
         </div>
         <h1>Find the companies and buyers <span>most likely to buy</span> from you.</h1>
         <p class="hero-sub">
-          Describe your B2B product once. TrueICP scans live company websites for <strong>tech stack &amp; hiring signals</strong>, verifies buyer emails, scores every lead <strong>0 to 100</strong>, and runs 3-step outreach that automatically stops when they reply.
+          Describe your product once. TrueICP scans live sites for <strong>tech &amp; hiring signals</strong>, verifies buyer emails, scores fit <strong>0–100</strong>, and runs outreach that stops on reply.
         </p>
         <div class="hero-cta">
           <a href="#request-access" class="btn btn-primary btn-lg" id="heroPrimaryCta" data-track="hero_cta_click">Run My Product Through TrueICP &rarr;</a>
           <a href="#preview" class="btn btn-outline btn-lg" data-track="hero_secondary_click">Try Live Tech &amp; Score Preview</a>
         </div>
-        <p class="access-note">Private beta for B2B founders, GTM consultants, SaaS sales teams, and lead-gen agencies.</p>
 
         <div class="trust-strip">
           <div class="trust-item">
@@ -248,364 +240,43 @@
       </div>
     </section>
 
-    <!-- WHAT YOU GET (DELIVERABLES) -->
-    <section class="section" id="deliverables">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Built-In Capabilities</p>
-          <h2>From live website intelligence to auto-stopping outreach in one stack</h2>
-          <p>Every feature connects directly — research their real site &amp; stack, verify every email, and run human-sounding multi-channel follow-ups.</p>
-        </div>
-
-        <div class="deliverables-grid">
-          <article class="deliv-card deliv-featured">
-            <span class="deliv-tag mint">New &middot; Tech Intel</span>
-            <h3>Live Website Tech-Stack Detector &amp; Filter</h3>
-            <p>Scans company sites (<code>/</code>, <code>/about</code>, <code>/careers</code>) to detect HubSpot, Shopify, Razorpay, Intercom, GA4, Next.js &amp; more — then filters your buyer list by tool.</p>
-          </article>
-          <article class="deliv-card deliv-featured">
-            <span class="deliv-tag mint">New &middot; Deliverability</span>
-            <h3>Bounce-Risk Email Verification</h3>
-            <p>Checks format, disposable domains, role aliases (<code>info@</code> / <code>sales@</code>), DNS MX &amp; SMTP status cleanly before you hit send.</p>
-          </article>
-          <article class="deliv-card deliv-featured">
-            <span class="deliv-tag">New &middot; Sequencer</span>
-            <h3>Auto Day 3/7 + Inbox Reply Stop</h3>
-            <p>Send Day 1 via Gmail / SMTP and auto-schedule threaded Day 3 &amp; Day 7 follow-ups. Stops automatically via IMAP the moment a prospect replies.</p>
-          </article>
-          <article class="deliv-card deliv-featured">
-            <span class="deliv-tag">New &middot; CRM Sync</span>
-            <h3>1-Click Webhook Push</h3>
-            <p>Export scored leads, detected tech stacks, and full 3-step sequences as JSON directly to HubSpot, Zapier, Make, n8n, or Smartlead.</p>
-          </article>
-          <article class="deliv-card">
-            <span class="deliv-tag">Strategy</span>
-            <h3>Company ICP &amp; Anti-ICP Guard</h3>
-            <p>Reads your product website &amp; summary to map best-fit industries, sizes, buying signals, and automatic Anti-ICP exclusions.</p>
-          </article>
-          <article class="deliv-card">
-            <span class="deliv-tag">Capture</span>
-            <h3>1-Click LinkedIn Chrome Extension</h3>
-            <p>Browse LinkedIn safely, tick exact decision-makers, and import into your scored pipeline in 1 click without risky automation bots.</p>
-          </article>
-          <article class="deliv-card">
-            <span class="deliv-tag">Copy &amp; Brand</span>
-            <h3>3-Channel Sequences &amp; Signatures</h3>
-            <p>Personalized Email, LinkedIn DM &amp; WhatsApp sequences grounded in website &amp; news triggers, with your Name, Role &amp; Website signature.</p>
-          </article>
-          <article class="deliv-card">
-            <span class="deliv-tag">Governance</span>
-            <h3>Client Workspaces &amp; Team RBAC</h3>
-            <p>Isolated workspaces per client or product, Owner / Client Admin / User powers, encrypted BYOK keys, and 7-day trial controls.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- HOW IT WORKS -->
     <section class="section section-soft" id="how-it-works">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How It Works</p>
-          <h2>From product website to auto-stopping outreach in 5 steps</h2>
-          <p>Research your market, scan buyer tech stacks, verify inboxes, launch 3-step outreach, and auto-stop when replies land.</p>
+          <h2>From product URL to booked replies in 5 steps</h2>
         </div>
 
         <div class="steps-grid steps-five">
           <article class="step-card">
             <span class="step-num">01</span>
-            <h3>Describe Your Product</h3>
-            <p>Enter product name, website URL, and target country so AI maps your exact positioning and ICP.</p>
+            <h3>Describe Product</h3>
+            <p>Enter your URL and target market.</p>
           </article>
           <article class="step-card">
             <span class="step-num">02</span>
-            <h3>Scan Sites &amp; Tech Stack</h3>
-            <p>Discover target companies, detect live website tools (HubSpot, Shopify, Razorpay), and spot hiring signals.</p>
+            <h3>Scan Signals</h3>
+            <p>Detect live tech stack and hiring.</p>
           </article>
           <article class="step-card">
             <span class="step-num">03</span>
-            <h3>Import, Verify &amp; Filter</h3>
-            <p>Pull LinkedIn buyers in 1 click, verify email health, rank 0–100, and filter prospects by detected tech stack.</p>
+            <h3>Verify &amp; Score</h3>
+            <p>Check email health and rank 0–100.</p>
           </article>
           <article class="step-card">
             <span class="step-num">04</span>
-            <h3>Auto-Send 3-Step Cadence</h3>
-            <p>Send Day 1 via Gmail/SMTP with your branded signature — or push all 3 channels straight to your CRM webhook.</p>
+            <h3>Auto-Send</h3>
+            <p>Launch Day 1/3/7 Email, LinkedIn &amp; WhatsApp.</p>
           </article>
           <article class="step-card">
             <span class="step-num">05</span>
-            <h3>Reply Auto-Stop &amp; Learn</h3>
-            <p>IMAP inbox watcher halts Day 3/7 the moment a buyer replies, while Daily AI Trainer sharpens every hook.</p>
+            <h3>Auto-Stop</h3>
+            <p>Halt sequences the instant a buyer replies.</p>
           </article>
         </div>
       </div>
     </section>
-
-    <!-- COMPARISON -->
-    <section class="section" id="compare">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Why TrueICP</p>
-          <h2>Full-stack buyer intelligence &amp; execution without $400/mo tool sprawl</h2>
-          <p>Replace separate database filters, email checkers, tech-stack scrapers, and follow-up sequencers with one clean engine.</p>
-        </div>
-
-        <div class="compare-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Capability</th>
-                <th>Separate Tools (Apollo + Wappalyzer + Sequencer)</th>
-                <th class="col-trueicp">TrueICP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Product-to-ICP Strategy</strong></td>
-                <td data-label="Separate Tools">Manual boolean filters across multiple tabs</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Reasons directly from your website &amp; product knowledge</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Live Tech-Stack Detector &amp; Filter</strong></td>
-                <td data-label="Separate Tools">Requires paid technographics add-ons</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Built-in live site scan + instant buyer tech filter</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Transparent 0–100 Scoring</strong></td>
-                <td data-label="Separate Tools">Opaque or manual spreadsheet formulas</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Company Fit + Role Fit + Live Signals &amp; Anti-ICP shield</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Email Verification &amp; Bounce Check</strong></td>
-                <td data-label="Separate Tools">Export CSV to another paid verification tool</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Built-in MX, disposable, role &amp; SMTP deliverability badges</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Omnichannel 3-Step + Auto-Stop</strong></td>
-                <td data-label="Separate Tools">Manual copy-paste or separate $99/mo sender</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Gmail/SMTP Day 1/3/7 auto-send + IMAP reply auto-stop</strong></td>
-              </tr>
-              <tr>
-                <td><strong>CRM &amp; Automation Sync</strong></td>
-                <td data-label="Separate Tools">Locked behind enterprise seat plans</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>1-click HubSpot / Zapier / Make / n8n Webhook push</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Client Workspaces &amp; Governance</strong></td>
-                <td data-label="Separate Tools">Expensive per-seat agency workspaces</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>Isolated client workspaces, RBAC powers &amp; encrypted keys</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Monthly Cost for Full Stack</strong></td>
-                <td data-label="Separate Tools">$146 – $470+/mo across 3 tools (or $600/mo Amplemarket annual)</td>
-                <td class="col-trueicp" data-label="TrueICP"><strong>$29 – $149/mo all-in-one (starts with 7-day free trial)</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section class="section section-soft" id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Simple, Transparent Pricing</p>
-          <h2>Higher buyer accuracy at less than half the cost of tool sprawl</h2>
-          <p>Every plan includes Live Website Tech-Stack Detection, Email Bounce Verification, and Chrome Extension Capture at zero extra credit cost.</p>
-        </div>
-
-        <div class="pricing-controls">
-          <div class="pricing-toggle-group" role="group" aria-label="Currency">
-            <button type="button" class="pricing-toggle-btn active" data-currency="usd">USD ($)</button>
-            <button type="button" class="pricing-toggle-btn" data-currency="inr">INR (₹)</button>
-          </div>
-          <div class="pricing-toggle-group" role="group" aria-label="Billing cycle">
-            <button type="button" class="pricing-toggle-btn active" data-billing="monthly">Monthly</button>
-            <button type="button" class="pricing-toggle-btn" data-billing="yearly">Yearly <span class="save-badge">2 Months Free</span></button>
-          </div>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="pricing-card">
-            <div class="pricing-card-head">
-              <span class="pricing-tier-pill">Try Live</span>
-              <h3>7-Day Free Trial</h3>
-              <p class="pricing-tagline">Test TrueICP on your own live website before paying.</p>
-            </div>
-            <div class="pricing-price-row">
-              <strong class="pricing-amount" data-price-usd-m="$0" data-price-usd-y="$0" data-price-inr-m="₹0" data-price-inr-y="₹0">$0</strong>
-              <span class="pricing-period">/ 7 days</span>
-            </div>
-            <div class="pricing-credits-pill">50 AI Credits · 1 full 15–25 buyer campaign</div>
-            <ul class="pricing-features">
-              <li>Live Website Reader + Tech-Stack Detector (0 cr)</li>
-              <li>Email MX &amp; SMTP Bounce Verification (0 cr)</li>
-              <li>1-Click LinkedIn Chrome Extension Capture</li>
-              <li>Day 1, Day 3 &amp; Day 7 Email, LinkedIn &amp; WhatsApp drafts</li>
-              <li>Auto-locks on Day 8 with zero surprise charges</li>
-            </ul>
-            <a href="#request-access" class="btn btn-outline pricing-cta" data-select-plan="7-Day Free Trial (50 credits)" data-track="pricing_trial_click">Start Free Trial &rarr;</a>
-          </article>
-
-          <article class="pricing-card">
-            <div class="pricing-card-head">
-              <span class="pricing-tier-pill">Solo Founder</span>
-              <h3>Starter</h3>
-              <p class="pricing-tagline">For solo founders, consultants &amp; freelancers.</p>
-            </div>
-            <div class="pricing-price-row">
-              <strong class="pricing-amount" data-price-usd-m="$29" data-price-usd-y="$24" data-price-inr-m="₹1,999" data-price-inr-y="₹1,665">$29</strong>
-              <span class="pricing-period" data-period-m="/ month" data-period-y="/ mo billed yearly">/ month</span>
-            </div>
-            <div class="pricing-credits-pill">300 AI Credits / month · ~4–5 campaigns</div>
-            <ul class="pricing-features">
-              <li>Everything in Trial + Unlimited Workspaces</li>
-              <li>Precision LinkedIn Boolean Search + 0–100 Fit Scoring</li>
-              <li>Custom Hyperlinked Company Email Signature</li>
-              <li>1-Click Export to CSV &amp; Printable HTML Playbook</li>
-              <li>Direct Gmail / Custom SMTP single send</li>
-            </ul>
-            <a href="#request-access" class="btn btn-outline pricing-cta" data-select-plan="Starter ($29/mo · ₹1,999/mo)" data-track="pricing_starter_click">Choose Starter &rarr;</a>
-          </article>
-
-          <article class="pricing-card pricing-card-featured">
-            <div class="pricing-card-head">
-              <span class="pricing-tier-pill featured">Most Popular</span>
-              <h3>Pro</h3>
-              <p class="pricing-tagline">Replaces Apollo ($99) + Instantly ($47) in one clean flow.</p>
-            </div>
-            <div class="pricing-price-row">
-              <strong class="pricing-amount" data-price-usd-m="$59" data-price-usd-y="$49" data-price-inr-m="₹4,499" data-price-inr-y="₹3,749">$59</strong>
-              <span class="pricing-period" data-period-m="/ month" data-period-y="/ mo billed yearly">/ month</span>
-            </div>
-            <div class="pricing-credits-pill">1,000 AI Credits / month · ~15+ campaigns</div>
-            <ul class="pricing-features">
-              <li>Everything in Starter, plus:</li>
-              <li><strong>1-Click Send All Emails</strong> (10-min reputation spacing)</li>
-              <li><strong>Automated Day 3 &amp; Day 7 Follow-Ups</strong> via your Gmail/SMTP</li>
-              <li><strong>Live IMAP Reply Detection</strong> (auto-stops sequences on reply)</li>
-              <li>Pitch Improvement Prompts + Version History (v1/v2)</li>
-              <li>1-Click HubSpot, Zapier, Make &amp; n8n Webhook Push</li>
-            </ul>
-            <a href="#request-access" class="btn btn-primary pricing-cta" data-select-plan="Pro ($59/mo · ₹4,499/mo)" data-track="pricing_pro_click">Start Pro Plan &rarr;</a>
-          </article>
-
-          <article class="pricing-card">
-            <div class="pricing-card-head">
-              <span class="pricing-tier-pill">Teams &amp; Agencies</span>
-              <h3>Agency</h3>
-              <p class="pricing-tagline">For outbound agencies &amp; sales orgs running multiple clients.</p>
-            </div>
-            <div class="pricing-price-row">
-              <strong class="pricing-amount" data-price-usd-m="$149" data-price-usd-y="$124" data-price-inr-m="₹11,999" data-price-inr-y="₹9,999">$149</strong>
-              <span class="pricing-period" data-period-m="/ month" data-period-y="/ mo billed yearly">/ month</span>
-            </div>
-            <div class="pricing-credits-pill">5,000 AI Credits / month · 5 team seats</div>
-            <ul class="pricing-features">
-              <li>Everything in Pro, plus:</li>
-              <li><strong>Up to 5 Team / Client Admin Seats</strong></li>
-              <li>Isolated Client Organizations &amp; Per-User Power Toggles</li>
-              <li>7-Day Client Trial Provisioning &amp; Quota Controls</li>
-              <li>Encrypted BYOK Apollo.io Support &amp; Priority Setup</li>
-            </ul>
-            <a href="#request-access" class="btn btn-outline pricing-cta" data-select-plan="Agency ($149/mo · ₹11,999/mo)" data-track="pricing_agency_click">Get Agency Access &rarr;</a>
-          </article>
-        </div>
-
-        <div class="pricing-value-banner">
-          <strong>Save $100–$450/month:</strong> Stop paying separately for Apollo ($65–$99), Clay ($185+), and Instantly/Smartlead ($47–$94) — or locking into $7,200/yr contracts. Click any plan above to request instant trial or plan activation.
-        </div>
-      </div>
-    </section>
-
-    <!-- BUILT FOR + ACCURATE ROADMAP + TRUST -->
-    <section class="section" id="roadmap">
-      <div class="container">
-        <div class="two-col">
-          <div>
-            <p class="eyebrow">Who It Is Built For</p>
-            <h2 class="left-title">Built for teams who want replies, not larger random lists</h2>
-            <div class="audience-list">
-              <div class="audience-card">
-                <strong>Lead-Gen &amp; Outbound Agencies</strong>
-                <p>Keep every client in a separate workspace, filter accounts by tech stack, and ship verified campaigns in minutes.</p>
-              </div>
-              <div class="audience-card">
-                <strong>Early-Stage B2B Founders</strong>
-                <p>Research companies, check email health, and run Gmail Day 1/3/7 follow-ups without paying for 4 SaaS tools.</p>
-              </div>
-              <div class="audience-card">
-                <strong>SaaS Sales &amp; SDR Teams</strong>
-                <p>Target Shopify, HubSpot, or Razorpay users directly with website-grounded hooks and automatic reply stopping.</p>
-              </div>
-              <div class="audience-card">
-                <strong>Fractional CROs &amp; GTM Consultants</strong>
-                <p>Walk into client reviews with scored buyers, detected tech stacks, and ready 3-channel outbound sequences.</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <p class="eyebrow">Product Status &amp; Roadmap</p>
-            <h2 class="left-title">What Is Live Today &amp; What Ships Next</h2>
-            <div class="roadmap-list">
-              <div class="roadmap-item active">
-                <span class="stage-tag">Live Now</span>
-                <div>
-                  <strong>Stage 1 · ICP Strategy, Accounts &amp; 0 to 100 Scoring</strong>
-                  <p>Product research, Company ICP &amp; Anti-ICP, buying committee, clean LinkedIn searches, and CSV/AI scoring.</p>
-                </div>
-              </div>
-              <div class="roadmap-item active">
-                <span class="stage-tag">Live Now</span>
-                <div>
-                  <strong>Stage 2 · Tech-Stack Detector, Extension &amp; Email Verify</strong>
-                  <p>Live website tech-stack scanning &amp; filtering, 1-click LinkedIn buyer import, and bounce-risk verification.</p>
-                </div>
-              </div>
-              <div class="roadmap-item active">
-                <span class="stage-tag">Live Now</span>
-                <div>
-                  <strong>Stage 3 · Auto Day 3/7 Sequencer, IMAP Stop &amp; Webhooks</strong>
-                  <p>Gmail/SMTP sending with IMAP reply auto-stop, custom signatures, LinkedIn/WhatsApp sequences &amp; CRM webhooks.</p>
-                </div>
-              </div>
-              <div class="roadmap-item active">
-                <span class="stage-tag">Live Now</span>
-                <div>
-                  <strong>Stage 4 · Security Hardening, Client Workspaces &amp; RBAC</strong>
-                  <p>Isolated per-user SQLite workspaces, AES-256 encrypted credentials, SSRF guards, Owner/Admin/User powers &amp; 7-day trials.</p>
-                </div>
-              </div>
-              <div class="roadmap-item">
-                <span class="stage-tag stage-next">Next</span>
-                <div>
-                  <strong>Stage 5 · Self-Serve Billing &amp; AI Reply Objection Coach</strong>
-                  <p>Automated Stripe/Razorpay plan upgrades plus 1-click AI reply drafting when prospects respond with pricing questions.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="trust-box" id="privacy-trust">
-          <div class="trust-box-item">
-            <strong>Safe LinkedIn Workflow</strong>
-            <p>TrueICP never sends automated connection requests, auto-DMs, or background scraping bots. You browse normally on LinkedIn and check only the people you want to evaluate.</p>
-          </div>
-          <div class="trust-box-item">
-            <strong>Isolated Workspaces &amp; Encrypted Keys</strong>
-            <p>Each user account keeps isolated SQLite workspaces, and connected Apollo, Gmail/SMTP, and CRM webhook secrets are encrypted at rest with AES-256-GCM.</p>
-          </div>
-          <div class="trust-box-item">
-            <strong>Built for Real Outbound Execution</strong>
-            <p>No bloated credit traps or generic templates: verify real company tech stacks and email deliverability before every sequence launches.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- PRIVATE ACCESS / SHORT QUALIFICATION FORM -->
     <section class="section section-cta" id="request-access">
       <div class="container">
