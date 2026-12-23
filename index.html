@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=13">
 </head>
 <body>
   <header class="nav-wrap">
@@ -53,6 +53,7 @@
     </div>
   </header>
 
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <main id="top">
     <!-- HERO -->
     <section class="hero">
@@ -136,6 +137,58 @@
       </div>
     </section>
 
+    <!-- MOTION GRAPHICS: LIVE PIPELINE -->
+    <section class="section motion-section" id="motion" aria-label="TrueICP animated pipeline">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">TrueICP In Motion</p>
+          <h2>Watch one product become a booked meeting</h2>
+          <p>Every lead flows through the same engine: signals in, verified and scored buyers out, outreach that stops itself on reply.</p>
+        </div>
+
+        <div class="mg-stage" id="mgStage">
+          <span class="mg-grid" aria-hidden="true"></span>
+          <svg class="mg-svg" viewBox="0 0 1000 260" role="img" aria-label="Animated pipeline from product to meeting booked">
+            <defs>
+              <linearGradient id="mgLine" x1="0" x2="1">
+                <stop offset="0" stop-color="#7c4dff"/>
+                <stop offset="1" stop-color="#18d892"/>
+              </linearGradient>
+              <filter id="mgGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path id="mgPath" class="mg-path-base" d="M80 165 C104 155, 178 105, 225 105 C272 105, 319 165, 365 165 C411 165, 455 105, 500 105 C545 105, 589 165, 635 165 C681 165, 728 108, 775 105 C822 102, 896 142, 920 150"/>
+            <path class="mg-path-flow" d="M80 165 C104 155, 178 105, 225 105 C272 105, 319 165, 365 165 C411 165, 455 105, 500 105 C545 105, 589 165, 635 165 C681 165, 728 108, 775 105 C822 102, 896 142, 920 150"/>
+            <circle class="mg-packet" r="6" filter="url(#mgGlow)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mgPath"/></animateMotion></circle>
+            <circle class="mg-packet mg-packet-2" r="4.5" filter="url(#mgGlow)"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mgPath"/></animateMotion></circle>
+            <circle class="mg-packet mg-packet-3" r="3" filter="url(#mgGlow)"><animateMotion dur="7s" begin="-.4s" repeatCount="indefinite"><mpath href="#mgPath"/></animateMotion></circle>
+            <g class="mg-node" style="--d:0s"><rect class="mg-ring" x="58" y="143" width="44" height="44" rx="12"/><rect class="mg-back" x="58" y="143" width="44" height="44" rx="12"/><rect class="mg-core" x="58" y="143" width="44" height="44" rx="12"/><text class="mg-num" x="80" y="165" dy="0.35em">1</text><text class="mg-label" x="80" y="217">Product</text></g>
+            <g class="mg-node" style="--d:0.5s"><rect class="mg-ring" x="203" y="83" width="44" height="44" rx="12"/><rect class="mg-back" x="203" y="83" width="44" height="44" rx="12"/><rect class="mg-core" x="203" y="83" width="44" height="44" rx="12"/><text class="mg-num" x="225" y="105" dy="0.35em">2</text><text class="mg-label" x="225" y="65">Companies</text></g>
+            <g class="mg-node" style="--d:1s"><rect class="mg-ring" x="343" y="143" width="44" height="44" rx="12"/><rect class="mg-back" x="343" y="143" width="44" height="44" rx="12"/><rect class="mg-core" x="343" y="143" width="44" height="44" rx="12"/><text class="mg-num" x="365" y="165" dy="0.35em">3</text><text class="mg-label" x="365" y="217">Tech Stack</text></g>
+            <g class="mg-node" style="--d:1.5s"><rect class="mg-ring" x="478" y="83" width="44" height="44" rx="12"/><rect class="mg-back" x="478" y="83" width="44" height="44" rx="12"/><rect class="mg-core" x="478" y="83" width="44" height="44" rx="12"/><text class="mg-num" x="500" y="105" dy="0.35em">4</text><text class="mg-label" x="500" y="65">Verified Buyers</text></g>
+            <g class="mg-node" style="--d:2s"><rect class="mg-ring" x="613" y="143" width="44" height="44" rx="12"/><rect class="mg-back" x="613" y="143" width="44" height="44" rx="12"/><rect class="mg-core" x="613" y="143" width="44" height="44" rx="12"/><text class="mg-num" x="635" y="165" dy="0.35em">5</text><text class="mg-label" x="635" y="217">0-100 Score</text></g>
+            <g class="mg-node" style="--d:2.5s"><rect class="mg-ring" x="753" y="83" width="44" height="44" rx="12"/><rect class="mg-back" x="753" y="83" width="44" height="44" rx="12"/><rect class="mg-core" x="753" y="83" width="44" height="44" rx="12"/><text class="mg-num" x="775" y="105" dy="0.35em">6</text><text class="mg-label" x="775" y="65">Outreach</text></g>
+            <g class="mg-node mg-node-final" style="--d:3s"><rect class="mg-ring" x="898" y="128" width="44" height="44" rx="12"/><rect class="mg-back" x="898" y="128" width="44" height="44" rx="12"/><rect class="mg-core" x="898" y="128" width="44" height="44" rx="12"/><text class="mg-num" x="920" y="150" dy="0.35em">&#10003;</text><text class="mg-label" x="920" y="202">Meeting Booked</text></g>
+          </svg>
+        </div>
+
+        <div class="mg-stats">
+          <div class="mg-stat"><strong data-count="30" data-suffix="+">0</strong><span>Website tools detected</span></div>
+          <div class="mg-stat"><strong data-count="100" data-suffix="">0</strong><span>Point buyer fit score</span></div>
+          <div class="mg-stat"><strong data-count="3" data-suffix="">0</strong><span>Channels: Email, LinkedIn, WhatsApp</span></div>
+          <div class="mg-stat"><strong data-count="10" data-suffix=" min">0</strong><span>Safe send spacing</span></div>
+        </div>
+
+        <div class="mg-bars" aria-hidden="true">
+          <div class="mg-bar"><span>Sent</span><div class="mg-bar-track"><i style="--w:100%"></i></div><span class="mg-bar-pct">100%</span></div>
+          <div class="mg-bar"><span>Delivered</span><div class="mg-bar-track"><i style="--w:94%"></i></div><span class="mg-bar-pct">94%</span></div>
+          <div class="mg-bar"><span>Replies</span><div class="mg-bar-track"><i style="--w:38%"></i></div><span class="mg-bar-pct">38%</span></div>
+          <div class="mg-bar"><span>Meetings</span><div class="mg-bar-track"><i style="--w:16%"></i></div><span class="mg-bar-pct">16%</span></div>
+        </div>
+      </div>
+    </section>
     <!-- INTERACTIVE SHOWCASE PREVIEW -->
     <section class="section section-soft" id="preview">
       <div class="container">
@@ -716,6 +769,6 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=9"></script>
+  <script src="./script.js?v=11"></script>
 </body>
 </html>
